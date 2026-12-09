@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>document.documentElement.classList.add("lg-admin-pending");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinasi Favorit — My space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="destinations.css" />
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="shared-background.css" />
+</head>
+<body data-page="destinations">
+  <div class="bg-stage" id="bgStage" aria-hidden="true">
+    <img id="bgImage" class="bg-media bg-image" alt="" />
+    <video id="bgVideo" class="bg-media bg-video" autoplay muted loop playsinline></video>
+    <div id="bgOverlay" class="bg-overlay"></div>
+  </div>
+  <main class="destination-app">
+    <header class="destination-topbar">
+      <a href="index.html" class="destination-circle" aria-label="Kembali ke profil"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a>
+      <span id="destinationTopTitle">My space</span>
+      <a href="index.html" class="destination-circle" aria-label="Profil saya"><svg viewBox="0 0 24 24" class="user-icon"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c0-3.6 3.4-6.2 7.5-6.2s7.5 2.6 7.5 6.2"/></svg></a>
+    </header>
+    <section class="destination-content">
+      <h1>Destinasi Favorit</h1>
+      <div class="destination-toolbar">
+        <p>Temukan tempat favorit untuk dikunjungi</p>
+        <button class="destination-edit-trigger" id="openDestinationEditor" type="button">✎ Kelola Destinasi</button>
+      </div>
+      <div class="destination-grid" id="destinationGrid" aria-live="polite"></div>
+    </section>
+
+    <div class="destination-modal-backdrop" id="destinationEditor" aria-hidden="true">
+      <section class="destination-editor-modal" role="dialog" aria-modal="true" aria-labelledby="destinationEditorTitle">
+        <header class="destination-editor-header">
+          <div><span class="destination-editor-kicker">PENGATURAN HALAMAN</span><h2 id="destinationEditorTitle">Kelola Destinasi</h2></div>
+          <button class="destination-close" id="closeDestinationEditor" type="button" aria-label="Tutup">×</button>
+        </header>
+        <div class="destination-editor-tabs">
+          <button type="button" class="destination-tab active" data-dest-tab="list">Daftar Destinasi</button>
+          <button type="button" class="destination-tab" data-dest-tab="form">Tambah Destinasi</button>
+        </div>
+        <div class="destination-editor-panel" id="destinationListPanel">
+          <div id="destinationManageList" class="destination-manage-list"></div>
+        </div>
+        <div class="destination-editor-panel" id="destinationFormPanel" hidden>
+          <form id="destinationForm" class="destination-form">
+            <input type="hidden" id="destinationId" />
+            <label>Nama kota / daerah<input id="destinationName" required maxlength="70" placeholder="Contoh: Medan" /></label>
+            <label>Provinsi<input id="destinationProvince" maxlength="90" placeholder="Contoh: Sumatera Utara" /></label>
+            <label>Deskripsi<textarea id="destinationDescription" required rows="3" maxlength="220" placeholder="Ceritakan singkat destinasi ini"></textarea></label>
+            
+            <div class="destination-form-actions">
+              <button type="button" class="destination-cancel" id="cancelDestinationForm">Batal</button>
+              <button type="submit" class="destination-save">Simpan Destinasi</button>
+            </div>
+          </form>
+        </div>
+        <p class="destination-editor-note">Perubahan tersimpan di browser/perangkat ini. Untuk sinkron ke perangkat pengunjung lain, website perlu database online.</p>
+      </section>
+    </div>
+    <footer class="destination-bottom-wrap"><nav class="glass-pill destination-bottom-nav" id="destinationBottomNav" aria-label="Navigasi utama"></nav></footer>
+  </main>
+  <script src="destinations.js"></script>
+<script src="text-editor.js"></script>
+<script src="supabase-config.example.js"></script>
+<script src="supabase-admin.js"></script>
+<script src="shared-background.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>document.documentElement.classList.add("lg-admin-pending");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — Fahmi Setiawan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="shared-background.css" />
+</head>
+<body data-page="profile">
+  <!-- Lapisan Background Dinamis (Foto / Video / Default) -->
+  <div class="bg-stage" id="bgStage" aria-hidden="true">
+    <img id="bgImage" class="bg-media bg-image" alt="" />
+    <video id="bgVideo" class="bg-media bg-video" autoplay muted loop playsinline></video>
+    <div id="bgOverlay" class="bg-overlay"></div>
+  </div>
+
+  <!-- Tombol Akses Cepat Editor (Pojok Kanan Atas) -->
+  <div class="top-controls">
+    <button
+      type="button"
+      id="openEditorBtn"
+      class="glass-pill quick-edit-btn"
+      title="Buka Panel Edit Website"
+      aria-label="Buka Panel Edit Website"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+      </svg>
+      <span>Edit</span>
+    </button>
+  </div>
+
+  <!-- Layout Utama Bio Link -->
+  <main class="bio-app" id="bioApp">
+    <!-- Kolom Liquid Glass Paling Atas (Ukuran menyesuaikan panjang teks) -->
+    <header class="top-badge-wrap">
+      <div class="glass-pill top-badge" id="topBadge">
+        <span id="topBadgeText">Profil</span>
+      </div>
+    </header>
+
+    <!-- Konten Tengah (Foto Profil Kiri + Detail Profil & Link Kanan pada Desktop) -->
+    <section class="profile-stage" aria-label="Profil Pengguna">
+      <div class="avatar-ring" id="avatarRing">
+        <div class="avatar-circle">
+          <img
+            id="profileAvatar"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e5e7eb'/%3E%3Cstop offset='100%25' stop-color='%239ca3af'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23g)'/%3E%3Ccircle cx='200' cy='150' r='68' fill='%23374151'/%3E%3Cpath d='M78 358c12-66 62-104 122-104s110 38 122 104' fill='%23374151'/%3E%3C/svg%3E"
+            alt="Foto Profil"
+          />
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="identity-block">
+          <h1 class="profile-name" id="profileName">Fahmi Setiawan</h1>
+          <p class="profile-handle" id="profileHandle">@fahmisetiawan</p>
+        </div>
+
+        <!-- Dua Tombol Kontak Utama (Gmail & No Handphone) -->
+        <div class="contact-row" id="contactRow">
+          <a href="mailto:fahmi.setiawan@gmail.com" id="emailBtn" class="glass-pill contact-btn">
+            <span id="emailBtnLabel">Gmail</span>
+          </a>
+          <a href="tel:+6281234567890" id="phoneBtn" class="glass-pill contact-btn">
+            <span id="phoneBtnLabel">No Handphone</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Media sosial dan deskripsi berada di bawah baris foto + identitas -->
+      <nav class="social-row" id="socialRow" aria-label="Media Sosial"></nav>
+      <p class="profile-bio" id="profileBio">
+        Tech Enthusiast • UI/UX Designer • Photography Lover 📷
+      </p>
+    </section>
+
+    <!-- Bar Navigasi Bawah 3 Kolom dalam Satu Pill Liquid Glass -->
+    <footer class="bottom-nav-wrap">
+      <div class="glass-pill bottom-nav" id="bottomNav" role="tablist" aria-label="Kategori Link"></div>
+    </footer>
+  </main>
+
+  <!-- Modal / Drawer Daftar Link Berdasarkan Tab Bawah atau Kontak -->
+  <div class="modal-backdrop" id="infoModalBackdrop" hidden>
+    <div class="glass-panel modal-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="infoModalTitle">Daftar Link</h2>
+          <p id="infoModalSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeInfoModalBtn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Panel Editor Lengkap (Live Preview, Tambah/Edit/Hapus, Simpan, Reset) -->
+  <aside class="editor-drawer" id="editorDrawer" aria-label="Panel Pengaturan Website" hidden>
+    <div class="glass-panel editor-panel">
+      <div class="editor-header">
+        <div>
+          <h2>Kelola &amp; Edit Website</h2>
+          <p class="editor-sub">Perubahan langsung terlihat pada pratinjau</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeEditorBtn" aria-label="Tutup Editor">✕</button>
+      </div>
+
+      <!-- Tab Kategori Pengaturan -->
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="editor-tab active" data-tab="profil">Profil</button>
+        <button type="button" class="editor-tab" data-tab="sosmed">Sosmed &amp; Link</button>
+        <button type="button" class="editor-tab" data-tab="menu">Menu &amp; E-Commerce</button>
+        <button type="button" class="editor-tab" data-tab="background">Background</button>
+        <button type="button" class="editor-tab" data-tab="tampilan">Tampilan</button>
+      </div>
+
+      <div class="editor-content">
+        <!-- TAB 1: PROFIL -->
+        <div class="tab-pane active" id="tab-profil">
+          <div class="field-group">
+            <label for="inputTopHeaderLabel">Teks Header Atas Halaman E-Commerce</label>
+            <input type="text" id="inputTopHeaderLabel" placeholder="Contoh: My space" />
+          </div>
+
+          <div class="field-group">
+            <label for="inputBadgeText">Teks Kolom Paling Atas</label>
+            <input type="text" id="inputBadgeText" placeholder="Contoh: Profil" />
+          </div>
+
+          <div class="field-group">
+            <label for="inputAvatarFile">Unggah Foto Profil</label>
+            <div class="file-action-row">
+              <input type="file" id="inputAvatarFile" accept="image/*" />
+              <button type="button" class="mini-btn danger" id="removeAvatarBtn">Hapus Foto</button>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label for="inputName">Nama Lengkap</label>
+              <input type="text" id="inputName" placeholder="Nama lengkap" />
+            </div>
+            <div class="field-group">
+              <label for="inputUsername">Username</label>
+              <input type="text" id="inputUsername" placeholder="@username" />
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label for="inputEmailLabel">Label Tombol Email</label>
+              <input type="text" id="inputEmailLabel" placeholder="Gmail" />
+            </div>
+            <div class="field-group">
+              <label for="inputEmailValue">Alamat Gmail / Email</label>
+              <input type="email" id="inputEmailValue" placeholder="nama@gmail.com" />
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label for="inputPhoneLabel">Label Tombol HP</label>
+              <input type="text" id="inputPhoneLabel" placeholder="No Handphone" />
+            </div>
+            <div class="field-group">
+              <label for="inputPhoneValue">Nomor Handphone / WhatsApp</label>
+              <input type="text" id="inputPhoneValue" placeholder="+6281234567890" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="inputBio">Deskripsi / Bio</label>
+            <textarea id="inputBio" rows="2" placeholder="Tulis bio singkat..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="inputStatus">Status / Informasi Tambahan</label>
+            <input type="text" id="inputStatus" placeholder="Contoh: Tersedia untuk proyek freelance" />
+          </div>
+        </div>
+
+        <!-- TAB 2: MEDIA SOSIAL & LINK -->
+        <div class="tab-pane" id="tab-sosmed">
+          <div class="section-head-row">
+            <h3>Daftar Ikon &amp; Link Sosial</h3>
+            <button type="button" class="mini-btn primary" id="addSocialBtn">+ Tambah</button>
+          </div>
+          <p class="hint-text">
+            Mendukung semua platform (IG, FB, X, TikTok, Pinterest, LinkedIn, WhatsApp, Telegram, Toko Online, Website, atau custom SVG/emoji/ikon).
+          </p>
+          <div id="socialListEditor" class="item-stack"></div>
+        </div>
+
+        <!-- TAB 3: MENU BAWAH & E-COMMERCE -->
+        <div class="tab-pane" id="tab-menu">
+          <div class="section-head-row">
+            <h3>Kartu E-Commerce (Halaman Affiliate Saya)</h3>
+            <button type="button" class="mini-btn primary" id="addStoreBtn">+ Tambah Store</button>
+          </div>
+          <div id="storeListEditor" class="item-stack"></div>
+
+          <hr class="divider-line" />
+
+          <div class="section-head-row">
+            <h3>Kolom Navigasi Bawah</h3>
+            <button type="button" class="mini-btn primary" id="addCategoryBtn">+ Tambah Kolom</button>
+          </div>
+          <p class="hint-text">
+            Atur label, ikon, dan isi daftar link untuk setiap kolom bawah. Klik <strong>Affiliate Saya</strong> untuk membuka halaman E-Commerce.
+          </p>
+          <div id="categoryListEditor" class="item-stack"></div>
+        </div>
+
+        <!-- TAB 4: BACKGROUND -->
+        <div class="tab-pane" id="tab-background">
+          <div class="field-group">
+            <label for="inputBgImage">Unggah Foto Background</label>
+            <input type="file" id="inputBgImage" accept="image/*" />
+          </div>
+
+          <div class="field-group">
+            <label for="inputBgVideo">Unggah Video Background</label>
+            <input type="file" id="inputBgVideo" accept="video/*" />
+          </div>
+
+          <div class="field-group">
+            <button type="button" class="mini-btn danger full-w" id="clearBgBtn">
+              Hapus Background Kustom (Kembali ke Default)
+            </button>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label for="selectBgFit">Ukuran / Fit Background</label>
+              <select id="selectBgFit">
+                <option value="cover">Cover (Penuh)</option>
+                <option value="contain">Contain (Utuh)</option>
+                <option value="fill">Stretch (Fill)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="selectBgPos">Posisi Background</label>
+              <select id="selectBgPos">
+                <option value="center center">Tengah</option>
+                <option value="center top">Atas</option>
+                <option value="center bottom">Bawah</option>
+                <option value="left center">Kiri</option>
+                <option value="right center">Kanan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="rangeBgOverlay">
+              Efek Gelap / Overlay: <span id="bgOverlayVal">28%</span>
+            </label>
+            <input type="range" id="rangeBgOverlay" min="0" max="85" step="1" value="28" />
+          </div>
+        </div>
+
+        <!-- TAB 5: TAMPILAN & LIQUID GLASS -->
+        <div class="tab-pane" id="tab-tampilan">
+          <div class="field-group">
+            <label for="rangeGlassBlur">
+              Intensitas Blur Liquid Glass: <span id="glassBlurVal">18px</span>
+            </label>
+            <input type="range" id="rangeGlassBlur" min="4" max="36" step="1" value="18" />
+          </div>
+
+          <div class="field-group">
+            <label for="rangeGlassAlpha">
+              Transparansi Kaca: <span id="glassAlphaVal">16%</span>
+            </label>
+            <input type="range" id="rangeGlassAlpha" min="4" max="45" step="1" value="16" />
+          </div>
+
+          <div class="field-group">
+            <label for="rangeFontScale">
+              Ukuran Tulisan: <span id="fontScaleVal">100%</span>
+            </label>
+            <input type="range" id="rangeFontScale" min="85" max="125" step="1" value="100" />
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label for="colorAccent">Warna Kilau / Aksen Kaca</label>
+              <input type="color" id="colorAccent" value="#c7d8ff" />
+            </div>
+            <div class="field-group">
+              <label for="colorText">Warna Teks</label>
+              <input type="color" id="colorText" value="#ffffff" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Wajib: Pratinjau, Simpan, Reset -->
+      <div class="editor-footer">
+        <button type="button" class="action-btn ghost" id="previewBtn">Pratinjau</button>
+        <button type="button" class="action-btn warn" id="resetBtn">Reset</button>
+        <button type="button" class="action-btn success" id="saveBtn">Simpan</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+<script src="shared-background.js"></script>
+<script src="text-editor.js"></script>
+<script src="supabase-config.example.js"></script>
+<script src="supabase-admin.js"></script>
+</body>
+</html>

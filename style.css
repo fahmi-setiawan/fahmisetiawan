@@ -1,0 +1,1365 @@
+:root {
+  --glass-blur: 18px;
+  --glass-alpha: 0.16;
+  --font-scale: 1;
+  --accent-color: #c7d8ff;
+  --text-color: #ffffff;
+  --bg-overlay: 0.28;
+  --bg-fit: cover;
+  --bg-pos: center center;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-color);
+  overflow-x: hidden;
+  position: relative;
+  background: #1b2845;
+}
+
+/* =========================================================
+   BACKGROUND STAGE (GUNUNG SENJA DEFAULT + FOTO / VIDEO)
+   ========================================================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 74% 38%, rgba(255, 178, 118, 0.45), transparent 36%),
+    radial-gradient(circle at 25% 18%, rgba(92, 138, 224, 0.55), transparent 50%),
+    linear-gradient(180deg, #3b63a8 0%, #6f8ec9 34%, #e59a72 52%, #2c4c7e 76%, #162840 100%);
+}
+
+.bg-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to top, rgba(16, 31, 50, 0.88) 0%, rgba(24, 48, 78, 0.35) 38%, transparent 65%),
+    polygon(
+      50% 24%,
+      63% 44%,
+      78% 58%,
+      100% 74%,
+      100% 100%,
+      0% 100%,
+      0% 76%,
+      18% 62%,
+      36% 45%
+    );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: var(--default-mountain-opacity, 0.55);
+  pointer-events: none;
+}
+
+.bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--bg-fit);
+  object-position: var(--bg-pos);
+  display: none;
+}
+
+.bg-media.active {
+  display: block;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 14, 28, var(--bg-overlay));
+  pointer-events: none;
+}
+
+/* =========================================================
+   EFEK LIQUID GLASS (KACA TRANSPARAN + KILAU + BORDER)
+   ========================================================= */
+.glass-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--glass-alpha) + 0.08)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-alpha) * 0.65)) 55%,
+    rgba(199, 216, 255, calc(var(--glass-alpha) + 0.04)) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 10px 28px rgba(8, 15, 35, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.18);
+  color: var(--text-color);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+}
+
+.glass-pill::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56%;
+  height: 10px;
+  background: radial-gradient(ellipse at center, var(--accent-color), transparent 72%);
+  opacity: 0.72;
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.glass-pill:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 32px rgba(8, 15, 35, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.82);
+}
+
+.glass-pill:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.top-controls {
+  position: fixed;
+  top: clamp(0.75rem, 2vw, 1.25rem);
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 30;
+}
+
+.ecom-editor-trigger {
+  top: auto;
+  bottom: clamp(4.6rem, 9vh, 6rem);
+  right: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.quick-edit-btn {
+  padding: 0.45rem 0.9rem;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick-edit-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   LAYOUT UTAMA BIO LINK (MOBILE-FIRST + DESKTOP PROPORSIONAL)
+   ========================================================= */
+.bio-app {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3.5vw, 2.5rem) clamp(1rem, 4vw, 2.5rem) clamp(1.25rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(1.25rem, 3vh, 2.25rem);
+}
+
+.top-badge-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.25rem;
+}
+
+.top-badge {
+  width: fit-content;
+  min-width: clamp(6.5rem, 18vw, 9.5rem);
+  max-width: 85vw;
+  padding: clamp(0.5rem, 1.2vw, 0.72rem) clamp(1.4rem, 3.5vw, 2.4rem);
+}
+
+.top-badge span {
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.5vh, 1.5rem);
+}
+
+.avatar-ring {
+  position: relative;
+  padding: clamp(4px, 0.8vw, 8px);
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(199, 216, 255, 0.14),
+    rgba(255, 255, 255, 0.35)
+  );
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.75));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.75));
+  box-shadow:
+    0 14px 36px rgba(6, 12, 28, 0.38),
+    0 0 28px rgba(199, 216, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.avatar-circle {
+  width: clamp(7.25rem, 24vw, 13.5rem);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.06);
+  display: block;
+}
+
+.profile-details {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.75rem, 1.8vh, 1.1rem);
+}
+
+.identity-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.profile-name {
+  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 16px rgba(5, 10, 24, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.profile-handle {
+  font-size: clamp(0.92rem, 1.4vw, 1.12rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 10px rgba(5, 10, 24, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.contact-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.8vw, 1.1rem);
+  margin-top: 0.15rem;
+}
+
+.contact-btn {
+  min-height: clamp(2.5rem, 5.2vw, 3.1rem);
+  padding: 0.55rem 1rem;
+  font-size: clamp(0.86rem, 1.25vw, 1.02rem);
+  font-weight: 600;
+}
+
+.contact-btn span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.5rem, 1.3vw, 0.85rem);
+  padding: 0.15rem 0;
+}
+
+.social-btn {
+  width: clamp(2.35rem, 4.4vw, 2.95rem);
+  height: clamp(2.35rem, 4.4vw, 2.95rem);
+  border-radius: 50%;
+  padding: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  flex-shrink: 0;
+}
+
+.social-btn svg {
+  width: 48%;
+  height: 48%;
+  fill: currentColor;
+}
+
+.profile-bio {
+  max-width: 30rem;
+  font-size: clamp(0.84rem, 1.2vw, 0.98rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 12px rgba(5, 10, 24, 0.5);
+  overflow-wrap: anywhere;
+}
+
+.bottom-nav-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(100%, 36rem);
+  padding: 0.2rem 0.25rem;
+}
+
+.bottom-nav-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 3.4rem;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-family: inherit;
+  padding: 0.55rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  min-width: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bottom-nav-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 18%;
+  height: 64%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.bottom-nav-item:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.bottom-nav-icon {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-nav-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.bottom-nav-label {
+  font-size: clamp(0.72rem, 1.05vw, 0.86rem);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* =========================================================
+   HALAMAN E-COMMERCE (REFERENSI DESKTOP & MOBILE)
+   ========================================================= */
+.ecom-app {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(0.9rem, 2.6vw, 1.75rem) clamp(0.95rem, 3vw, 2.25rem) clamp(1rem, 2.8vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+.ecom-topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.glass-circle-btn {
+  width: clamp(2.85rem, 6vw, 4rem);
+  height: clamp(2.85rem, 6vw, 4rem);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  text-decoration: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--glass-alpha) + 0.1)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55)) 60%,
+    rgba(199, 216, 255, calc(var(--glass-alpha) + 0.06)) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 10px 24px rgba(8, 15, 35, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 5px rgba(199, 216, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-circle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px rgba(8, 15, 35, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.glass-circle-btn svg {
+  width: 42%;
+  height: 42%;
+}
+
+.ecom-top-title {
+  text-align: center;
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 12px rgba(8, 15, 35, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ecom-center {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.6vh, 1.85rem);
+}
+
+.ecom-heading {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(8, 15, 35, 0.4);
+}
+
+.ecom-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2vw, 1.35rem);
+}
+
+.ecom-card {
+  position: relative;
+  border-radius: clamp(1.35rem, 2.8vw, 2rem);
+  padding: clamp(0.95rem, 2.2vw, 1.5rem) clamp(0.95rem, 2.3vw, 1.65rem);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--glass-alpha) + 0.09)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-alpha) * 0.58)) 55%,
+    rgba(199, 216, 255, calc(var(--glass-alpha) + 0.05)) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 14px 34px rgba(7, 14, 32, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(199, 216, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(8.8rem, 18vw, 11.4rem);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ecom-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 38px rgba(7, 14, 32, 0.36),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.ecom-card-top {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.2vw, 0.75rem);
+  min-width: 0;
+}
+
+.ecom-brand-badge {
+  width: clamp(1.65rem, 3vw, 2.15rem);
+  height: clamp(1.65rem, 3vw, 2.15rem);
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.ecom-brand-badge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ecom-card-title {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(6, 12, 28, 0.35);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ecom-card-desc {
+  margin-top: 0.45rem;
+  font-size: clamp(0.76rem, 1.25vw, 0.94rem);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(6, 12, 28, 0.38);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 72%;
+}
+
+.ecom-card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.ecom-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: clamp(0.76rem, 1.15vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding-bottom: 0.15rem;
+}
+
+.ecom-more-link:hover {
+  text-decoration: underline;
+}
+
+.ecom-bag-circle {
+  width: clamp(2.5rem, 5.2vw, 3.85rem);
+  height: clamp(2.5rem, 5.2vw, 3.85rem);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--glass-alpha) + 0.12)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55)) 60%,
+    rgba(199, 216, 255, calc(var(--glass-alpha) + 0.08)) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 8px 20px rgba(7, 14, 32, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.78);
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.ecom-bag-circle:hover {
+  transform: scale(1.05);
+}
+
+.ecom-bag-circle.glow-orange {
+  background: radial-gradient(circle at 35% 30%, #ff9a52 0%, #f15824 68%, #c93b10 100%);
+  border-color: rgba(255, 214, 178, 0.75);
+  box-shadow:
+    0 0 22px rgba(255, 112, 48, 0.78),
+    0 8px 20px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+.ecom-bag-circle svg {
+  width: 46%;
+  height: 46%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+}
+
+@media (max-width: 640px) {
+  .ecom-card {
+    min-height: 11.4rem;
+    padding: 1rem 0.9rem;
+  }
+
+  .ecom-card-desc {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   DESKTOP LAYOUT (PROFIL)
+   ========================================================= */
+@media (min-width: 820px) {
+  .bio-app {
+    padding-top: clamp(1.5rem, 4vh, 2.75rem);
+    padding-bottom: clamp(1.5rem, 4vh, 2.75rem);
+  }
+
+  .profile-stage {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2.2rem, 5vw, 4.2rem);
+  }
+
+  .profile-details {
+    width: auto;
+    min-width: 24rem;
+    max-width: 32rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .social-row {
+    justify-content: flex-start;
+  }
+
+  .bottom-nav {
+    width: min(100%, 36rem);
+  }
+}
+
+/* =========================================================
+   MODAL DAFTAR LINK & DRAWER EDITOR
+   ========================================================= */
+.modal-backdrop,
+.editor-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 10, 22, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop[hidden],
+.editor-drawer[hidden] {
+  display: none;
+}
+
+.editor-drawer {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.glass-panel {
+  background: rgba(18, 28, 52, 0.82);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+.modal-card {
+  width: min(100%, 28rem);
+  max-height: 82dvh;
+  border-radius: 1.35rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.editor-panel {
+  width: min(100%, 31rem);
+  height: 100dvh;
+  border-radius: 0;
+  border-right: none;
+  border-top: none;
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .editor-panel {
+    margin: 0.75rem;
+    height: calc(100dvh - 1.5rem);
+    border-radius: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+}
+
+.modal-header,
+.editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.editor-header {
+  padding: 1.15rem 1.25rem 0.75rem;
+}
+
+.editor-header h2,
+.modal-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.editor-sub,
+.modal-subtitle {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 0.15rem;
+}
+
+.icon-close-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-right: 0.15rem;
+}
+
+.link-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.link-item-card:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.link-item-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.link-item-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.74);
+  margin-top: 0.1rem;
+  overflow-wrap: anywhere;
+}
+
+.editor-tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0 1.25rem 0.75rem;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.editor-tab {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.editor-tab.active {
+  background: rgba(255, 255, 255, 0.26);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.editor-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.tab-pane.active {
+  display: flex;
+}
+
+.divider-line {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 0.25rem 0;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.field-group input[type="text"],
+.field-group input[type="email"],
+.field-group input[type="url"],
+.field-group textarea,
+.field-group select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(9, 15, 30, 0.65);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.field-group input[type="file"] {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.field-group input[type="color"] {
+  width: 100%;
+  height: 2.2rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.field-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 480px) {
+  .field-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.file-action-row,
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hint-text {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.4;
+}
+
+.item-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sub-card {
+  padding: 0.8rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.sub-card-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.order-btns {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mini-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  padding: 0.34rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-btn.primary {
+  background: rgba(99, 155, 255, 0.38);
+  border-color: rgba(155, 195, 255, 0.55);
+}
+
+.mini-btn.danger {
+  background: rgba(239, 68, 68, 0.32);
+  border-color: rgba(252, 165, 165, 0.45);
+}
+
+.full-w {
+  width: 100%;
+}
+
+.editor-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding: 0.85rem 1.25rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.action-btn {
+  padding: 0.62rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.action-btn.ghost {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.action-btn.warn {
+  background: rgba(245, 158, 11, 0.34);
+}
+
+.action-btn.success {
+  background: rgba(34, 197, 94, 0.42);
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Animasi Elegan Saat Berpindah Menu & Kategori */
+@keyframes menuPageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navItemPulse {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-3px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panelSwitchIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bottom-nav-item,
+.destination-nav-item,
+.category-tab,
+.city-categories button {
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.bottom-nav-item.is-nav-switching,
+.destination-nav-item.is-nav-switching {
+  animation: navItemPulse 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel-anim-enter {
+  animation: panelSwitchIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-shell,
+.ecom-app,
+.destination-app,
+.city-app,
+.shop-shell {
+  animation: menuPageFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   MASTER LIQUID GLASS THEME (SELURUH HALAMAN & EDITOR)
+   ========================================================= */
+:root {
+  --lg-surface: rgba(255, 255, 255, 0.16);
+  --lg-surface-hover: rgba(255, 255, 255, 0.24);
+  --lg-surface-strong: rgba(255, 255, 255, 0.22);
+  --lg-dark-glass: rgba(12, 24, 48, 0.42);
+  --lg-dark-glass-strong: rgba(10, 20, 42, 0.56);
+  --lg-border: rgba(255, 255, 255, 0.48);
+  --lg-border-subtle: rgba(255, 255, 255, 0.28);
+  --lg-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  --lg-shadow: 0 14px 36px rgba(4, 10, 24, 0.24), 0 2px 8px rgba(255, 255, 255, 0.14);
+  --lg-blur: blur(22px) saturate(165%) contrast(105%);
+  --lg-blur-heavy: blur(28px) saturate(175%) contrast(106%);
+}
+
+/* Efek Liquid Glass menyeluruh pada kartu, tombol, pil, dan panel */
+.glass-panel,
+.glass-pill,
+.ecom-card,
+.destination-card,
+.city-card,
+.product-card,
+.category-card,
+.store-hero,
+.city-search-box,
+.city-hero,
+.shop-filter-bar,
+.shop-empty,
+.modal-card,
+.destination-editor-modal,
+.city-editor-modal,
+.shop-editor,
+.lg-sb-modal,
+.mte-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.11) 52%,
+    rgba(190, 218, 255, 0.16) 100%
+  ) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-shadow), var(--lg-highlight) !important;
+}
+
+.glass-pill:hover,
+.ecom-card:hover,
+.destination-card:hover,
+.city-card:hover,
+.product-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(205, 228, 255, 0.22) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Panel & Drawer Editor menjadi Liquid Glass transparan */
+.editor-panel,
+.shop-editor,
+.destination-editor-modal,
+.city-editor-modal,
+.lg-sb-modal,
+.mte-modal {
+  background: linear-gradient(
+    150deg,
+    rgba(24, 44, 82, 0.62) 0%,
+    rgba(14, 28, 56, 0.54) 55%,
+    rgba(32, 62, 112, 0.58) 100%
+  ) !important;
+  backdrop-filter: var(--lg-blur-heavy) !important;
+  -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: #ffffff !important;
+  box-shadow: 0 24px 64px rgba(3, 8, 20, 0.42), var(--lg-highlight) !important;
+}
+
+.editor-panel h1,
+.editor-panel h2,
+.editor-panel h3,
+.editor-panel h4,
+.editor-panel label,
+.editor-panel p,
+.editor-panel span,
+.shop-editor h1,
+.shop-editor h2,
+.shop-editor h3,
+.shop-editor h4,
+.shop-editor label,
+.shop-editor p,
+.shop-editor span,
+.destination-editor-modal h2,
+.destination-editor-modal h3,
+.destination-editor-modal label,
+.destination-editor-modal p,
+.city-editor-modal h2,
+.city-editor-modal h3,
+.city-editor-modal label,
+.city-editor-modal p,
+.lg-sb-modal h3,
+.lg-sb-modal p,
+.lg-sb-modal label {
+  color: #ffffff !important;
+}
+
+/* Input, Select, dan Textarea di dalam Panel Edit ikut transparan Liquid Glass */
+.editor-panel input[type="text"],
+.editor-panel input[type="url"],
+.editor-panel input[type="number"],
+.editor-panel input[type="email"],
+.editor-panel input[type="password"],
+.editor-panel textarea,
+.editor-panel select,
+.shop-editor input,
+.shop-editor textarea,
+.shop-editor select,
+.destination-editor-modal input,
+.destination-editor-modal textarea,
+.destination-editor-modal select,
+.city-editor-modal input,
+.city-editor-modal textarea,
+.city-editor-modal select,
+.lg-sb-modal input,
+.mte-modal input,
+.mte-modal textarea {
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.editor-panel input::placeholder,
+.editor-panel textarea::placeholder,
+.shop-editor input::placeholder,
+.shop-editor textarea::placeholder,
+.destination-editor-modal input::placeholder,
+.destination-editor-modal textarea::placeholder,
+.city-editor-modal input::placeholder,
+.city-editor-modal textarea::placeholder,
+.lg-sb-modal input::placeholder {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.editor-panel select option,
+.shop-editor select option,
+.destination-editor-modal select option,
+.city-editor-modal select option {
+  background: #14274c;
+  color: #ffffff;
+}
+
+/* Tombol-tombol di dalam Panel Edit & Kontrol Floating menjadi Liquid Glass */
+.editor-panel button,
+.shop-editor button,
+.destination-editor-modal button,
+.city-editor-modal button,
+.lg-sb-modal button,
+.mte-btn,
+.lg-dots-btn,
+.lg-dots-popover {
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+}
+
+.lg-dots-btn {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(4, 10, 24, 0.22), var(--lg-highlight) !important;
+}
+
+.lg-dots-popover {
+  background: rgba(16, 32, 64, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow: 0 16px 40px rgba(3, 8, 20, 0.36), var(--lg-highlight) !important;
+}
+
+.mte-btn {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.46) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(4, 10, 24, 0.24), var(--lg-highlight) !important;
+}
+
+.mte-btn.is-active {
+  background: rgba(110, 175, 255, 0.34) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Backdrop Modal & Drawer tetap transparan blur agar latar belakang kaca terlihat */
+.modal-backdrop,
+.editor-drawer,
+.destination-modal-backdrop,
+.city-modal-backdrop,
+.lg-sb-modal-backdrop,
+.mte-modal-backdrop {
+  background: rgba(6, 14, 30, 0.36) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+}

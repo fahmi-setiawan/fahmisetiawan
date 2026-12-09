@@ -1,0 +1,368 @@
+.city-app{position:relative;z-index:5;max-width:1160px;min-height:100dvh;margin:auto;padding:clamp(1rem,4vw,2.5rem) clamp(1rem,4vw,2.5rem) 3rem;color:#fff}
+.city-header{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.city-header-actions{display:flex;align-items:center;gap:.65rem}
+.city-location-pill,.city-profile,.city-manage-pill{display:flex;align-items:center;gap:.6rem;border:1px solid #ffffff80;background:#ffffff28;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 2px #fff8,0 8px 24px #081a3c33;color:#fff;text-decoration:none}
+.city-location-pill{border-radius:999px;padding:.75rem 1.2rem;font-weight:700}
+.city-manage-pill{border-radius:999px;padding:.75rem 1.15rem;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.city-manage-pill:hover{background:#ffffff42;transform:translateY(-1px)}
+.city-profile{width:3.4rem;height:3.4rem;border-radius:50%;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.city-hero{width:min(100%,600px);padding:1.4rem 1.5rem 1.7rem;margin:1.5rem 0 1rem;border-radius:2rem;color:#fff}.city-hero p{font-size:clamp(1rem,2vw,1.3rem);margin:0 0 .6rem}.city-hero h1{font-size:clamp(2.1rem,5.3vw,3.5rem);line-height:1.02;font-weight:800;margin:0 0 .9rem;letter-spacing:-.04em}.city-hero div{font-size:clamp(1rem,2vw,1.25rem);line-height:1.4}
+.glass-panel{border:1px solid #ffffff8a;background:linear-gradient(145deg,#ffffff30,#ffffff12 65%,#1b3b7026);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px 2px #fff8,0 12px 32px #081a3c30}
+.city-search-row{display:flex;gap:.8rem;align-items:center;margin:1rem 0 1.3rem}.city-search{display:flex;align-items:center;gap:.8rem;flex:1;min-width:0;padding:.8rem 1.1rem;border:1px solid #ffffff8a;color:#fff}.city-search span{font-size:2rem;line-height:1}.city-search input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit}.city-search input::placeholder{color:#ffffffd0}.city-filter{width:3.6rem;height:3.6rem;border:1px solid #ffffff8a;color:#fff;font-size:1.8rem;cursor:pointer}
+.city-categories{display:flex;gap:.7rem;overflow-x:auto;padding:.2rem .1rem 1rem;scrollbar-width:none}.city-categories button{flex:0 0 auto;min-width:7.5rem;padding:.8rem 1rem;border:1px solid #ffffff90;border-radius:999px;background:#ffffff24;color:#fff;backdrop-filter:blur(15px);font:inherit;font-weight:600;cursor:pointer}.city-categories button.active{background:#ffffffd9;color:#18345d}
+.city-recommendations{border-radius:2rem;padding:1.15rem;margin-top:.4rem}
+.city-section-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.city-section-heading h2{margin:0;font-size:clamp(1.2rem,2.5vw,1.7rem)}
+.city-section-heading span{font-size:.85rem;color:#ffffffc9}
+.city-add-inline-btn{border:1px solid #ffffff95;border-radius:999px;padding:.6rem 1rem;background:#ffffff2e;color:#fff;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;backdrop-filter:blur(14px);transition:background .18s ease,transform .18s ease}
+.city-add-inline-btn:hover{background:#ffffff4a;transform:translateY(-1px)}
+
+.city-place-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.city-place-card{position:relative;display:flex;flex-direction:column;min-height:15rem;overflow:hidden;border-radius:1.6rem;border:1px solid #ffffff9c;background:#ffffff25;box-shadow:inset 0 1px 2px #fff8,0 8px 22px #071a3b35}
+.city-place-media{position:relative;display:block;width:100%;height:12rem;overflow:hidden;text-decoration:none}
+.city-place-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.city-place-card:hover img{transform:scale(1.03)}
+.city-place-rating{position:absolute;top:.7rem;left:.7rem;padding:.28rem .65rem;border-radius:999px;background:rgba(12,26,54,.72);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);color:#ffe89e;font-size:.78rem;font-weight:700}
+
+.city-card-quick-actions{position:absolute;top:.65rem;right:.65rem;z-index:4;display:flex;gap:.4rem}
+.city-card-quick-actions button{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:.35rem .7rem;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .15s ease,background .15s ease}
+.city-card-quick-actions button:hover{transform:scale(1.04)}
+.city-card-edit-btn{background:rgba(16,38,75,.78);color:#fff}
+.city-card-del-btn{background:rgba(185,28,28,.82);color:#fff}
+
+.city-place-info{flex:1;display:flex;flex-direction:column;padding:.85rem 1rem 1rem;background:linear-gradient(0deg,#10264be6,#10264b66)}
+.city-place-info small{display:block;color:#fffde0;margin-bottom:.35rem;font-weight:600}
+.city-place-info h3{margin:0 0 .35rem;font-size:1.1rem}
+.city-place-info h3 a{color:#fff;text-decoration:none}
+.city-place-info h3 a:hover{text-decoration:underline}
+.city-place-info p{margin:0 0 .75rem;color:#ffffffd9;font-size:.85rem;line-height:1.4}
+.city-place-card-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.45rem;border-top:1px solid rgba(255,255,255,.16)}
+.city-map-cta{color:#ffe9b6;font-size:.8rem;font-weight:700;text-decoration:none}
+.city-map-cta:hover{text-decoration:underline}
+
+.city-empty{padding:2rem;text-align:center;grid-column:1/-1}
+.city-footer{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;padding:1.5rem}.city-footer a{color:#fff;text-decoration:none}
+
+/* Modal Editor Liquid Glass */
+.city-modal-open{overflow:hidden}
+.city-modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(5,12,30,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.city-modal-backdrop.open{display:flex}
+.city-editor-modal{width:min(100%,600px);max-height:min(90dvh,800px);overflow:auto;border:1px solid rgba(255,255,255,.6);border-radius:1.8rem;padding:1.35rem;background:linear-gradient(145deg,rgba(224,237,255,.92),rgba(115,148,202,.88));box-shadow:0 24px 80px rgba(0,0,0,.38),inset 0 1px 2px #fff;color:#102342}
+.city-editor-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.city-editor-kicker{font-size:.66rem;letter-spacing:.13em;font-weight:800;opacity:.68}
+.city-editor-header h2{font-size:1.4rem;margin:.2rem 0 0}
+.city-modal-close{width:2.5rem;height:2.5rem;border:1px solid #ffffffa8;border-radius:50%;background:#ffffff66;color:#102342;font-size:1.6rem;line-height:1;cursor:pointer;flex-shrink:0}
+.city-editor-tabs{display:flex;gap:.5rem;padding:.25rem;border-radius:999px;background:#19345b1a;margin-bottom:1rem}
+.city-tab{flex:1;border:0;border-radius:999px;padding:.7rem .6rem;background:transparent;color:#173052;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.city-tab.active{background:#ffffffcc;box-shadow:0 3px 12px #1b315324}
+.city-editor-panel[hidden]{display:none}
+.city-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;font-size:.82rem;font-weight:700;color:#173052}
+.city-reset-btn{border:1px solid rgba(23,48,82,.25);border-radius:999px;padding:.38rem .75rem;background:#ffffff88;color:#173052;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer}
+.city-manage-list{display:grid;gap:.65rem}
+.city-manage-item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.75rem;border:1px solid #ffffffb5;border-radius:1rem;background:#ffffff66}
+.city-manage-item-info{display:flex;align-items:center;gap:.75rem;min-width:0}
+.city-manage-thumb{width:3.2rem;height:3.2rem;border-radius:.75rem;object-fit:cover;flex-shrink:0;background:#17305222}
+.city-manage-text{min-width:0;display:grid;gap:.2rem}
+.city-manage-text strong{font-size:.95rem;color:#102342}
+.city-manage-text small{font-size:.74rem;font-weight:700;color:#264b7d}
+.city-manage-text span{font-size:.78rem;opacity:.8;overflow-wrap:anywhere}
+.city-manage-actions{display:flex;gap:.4rem;flex-shrink:0}
+.city-manage-actions button,.city-btn-save,.city-btn-cancel{border:1px solid #ffffffa8;border-radius:999px;padding:.55rem .85rem;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.city-manage-actions button:first-child,.city-btn-save{background:#173d70;color:#fff}
+.city-manage-actions button:last-child{background:#fff1f0;color:#9a2828}
+
+.city-place-form{display:grid;gap:.85rem}
+.city-form-row{display:grid;grid-template-columns:1fr 140px;gap:.75rem}
+.city-place-form label{display:grid;gap:.38rem;font-size:.84rem;font-weight:700}
+.city-place-form input,.city-place-form select,.city-place-form textarea{width:100%;border:1px solid #ffffffd0;border-radius:.85rem;padding:.75rem .9rem;background:#ffffffb8;color:#132b4d;font:inherit;outline:none}
+.city-place-form input:focus,.city-place-form select:focus,.city-place-form textarea:focus{border-color:#315d9a;box-shadow:0 0 0 3px #315d9a22}
+.city-file-upload-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.city-file-btn{display:inline-flex !important;align-items:center;gap:.4rem;border:1px solid #ffffffc0;border-radius:999px;padding:.5rem .9rem;background:#ffffff95;color:#132b4d;font-size:.8rem;font-weight:700;cursor:pointer}
+.city-clear-img-btn{border:1px solid rgba(154,40,40,.25);border-radius:999px;padding:.5rem .85rem;background:#fff1f0;color:#9a2828;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.city-image-preview-wrap{border-radius:1rem;overflow:hidden;border:1px solid #ffffffcc;max-height:170px}
+.city-image-preview-wrap img{width:100%;height:170px;object-fit:cover;display:block}
+.city-form-actions{display:flex;justify-content:flex-end;gap:.55rem;margin-top:.35rem}
+.city-btn-cancel{background:#ffffff95;color:#173052}
+.city-editor-note{font-size:.73rem;line-height:1.4;opacity:.75;margin:1rem 0 0}
+
+@media(max-width:650px){
+  .city-app{padding:1rem 1rem 2rem}
+  .city-manage-pill{padding:.65rem .9rem;font-size:.82rem}
+  .city-hero{min-height:22rem;display:flex;flex-direction:column;justify-content:flex-start;padding:1.5rem;border-radius:2rem}
+  .city-hero h1{font-size:clamp(2.2rem,9vw,3.1rem)}
+  .city-place-grid{gap:.75rem}
+  .city-place-card{min-height:14rem;border-radius:1.2rem}
+  .city-place-media{height:9.2rem}
+  .city-place-info{padding:.7rem}
+  .city-place-info h3{font-size:.95rem}
+  .city-place-info p{font-size:.76rem}
+  .city-recommendations{padding:.85rem;border-radius:1.5rem}
+  .city-form-row{grid-template-columns:1fr}
+  .city-manage-item{flex-direction:column;align-items:flex-start}
+  .city-manage-actions{align-self:flex-end}
+}
+
+.city-category-form{display:grid;gap:.5rem}
+.city-category-form>label{display:grid;gap:.35rem;font-size:.82rem;font-weight:700;color:#132b4d}
+.city-category-input-row{display:flex;gap:.5rem;align-items:center}
+.city-category-input-row input{flex:1;min-width:0;border:1px solid #ffffffd0;border-radius:.85rem;padding:.7rem .9rem;background:#ffffffb8;color:#132b4d;font:inherit;outline:none}
+.city-category-input-row input:focus{border-color:#315d9a;box-shadow:0 0 0 3px #315d9a22}
+.city-category-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
+.city-category-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .75rem;border-radius:999px;background:#ffffff9e;border:1px solid #ffffffd0;color:#132b4d;font-size:.8rem;font-weight:700}
+.city-category-chip button{border:none;background:rgba(154,40,40,.12);color:#9a2828;border-radius:999px;width:1.25rem;height:1.25rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.82rem;font-weight:800;line-height:1}
+.city-category-chip button:hover{background:rgba(154,40,40,.24)}
+
+
+/* Multi-Video Input Chips & List di Form */
+.city-video-fields-group{display:grid;gap:.45rem}
+.city-video-fields-group>label{display:grid;gap:.38rem;font-size:.84rem;font-weight:700}
+.city-video-add-row{display:flex;gap:.45rem;align-items:center}
+.city-video-add-row input{flex:1;min-width:0}
+.city-add-video-btn{border:1px solid #ffffffc0;border-radius:.85rem;padding:.72rem .9rem;background:#173d70;color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.city-add-video-btn:hover{background:#1e4d8c}
+.city-video-help{font-weight:500 !important;font-size:.74rem !important;opacity:.78;line-height:1.35}
+.city-video-list{display:grid;gap:.4rem}
+.city-video-chip{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.48rem .7rem;border-radius:.75rem;background:#ffffff9e;border:1px solid #ffffffd0;color:#132b4d;font-size:.78rem}
+.city-video-chip-main{display:flex;align-items:center;gap:.45rem;min-width:0}
+.city-video-chip-badge{padding:.16rem .45rem;border-radius:999px;background:#173d70;color:#fff;font-size:.68rem;font-weight:700;flex-shrink:0}
+.city-video-chip-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.city-video-chip-remove{border:none;background:rgba(154,40,40,.14);color:#9a2828;border-radius:999px;width:1.35rem;height:1.35rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;font-weight:800;flex-shrink:0}
+.city-video-chip-remove:hover{background:rgba(154,40,40,.28)}
+
+/* Badge & Tombol Tonton Video pada Kartu Wisata */
+.city-video-badge{position:absolute;bottom:.65rem;left:.65rem;padding:.28rem .65rem;border-radius:999px;background:rgba(10,22,46,.8);border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(10px);color:#fff;font-size:.73rem;font-weight:700;letter-spacing:.02em}
+.city-card-actions-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;width:100%}
+.city-watch-video-btn{border:1px solid rgba(255,232,160,.75);border-radius:999px;padding:.34rem .75rem;background:linear-gradient(135deg,rgba(255,140,66,.9),rgba(235,72,36,.9));color:#fff;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .15s ease,filter .15s ease}
+.city-watch-video-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+
+/* Modal Pemutar Multi-Video Liquid Glass */
+.city-video-backdrop{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(4,10,24,.76);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.city-video-backdrop.open{display:flex}
+.city-video-modal{width:min(100%,780px);border:1px solid rgba(255,255,255,.48);border-radius:1.6rem;padding:1.15rem;background:linear-gradient(150deg,rgba(24,42,76,.94),rgba(12,22,44,.96));box-shadow:0 28px 80px rgba(0,0,0,.58),inset 0 1px 2px rgba(255,255,255,.35);color:#fff}
+.city-video-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.city-video-kicker{display:block;font-size:.68rem;letter-spacing:.12em;font-weight:800;color:#ffe89e;text-transform:uppercase}
+.city-video-header h2{margin:.2rem 0 0;font-size:clamp(1.05rem,2.4vw,1.4rem);line-height:1.25}
+.city-video-close{width:2.3rem;height:2.3rem;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;flex-shrink:0}
+.city-video-close:hover{background:rgba(255,255,255,.26)}
+.city-video-switcher{display:flex;gap:.45rem;overflow-x:auto;padding-bottom:.65rem;margin-bottom:.35rem;scrollbar-width:thin}
+.city-video-switcher[hidden]{display:none}
+.city-video-tab-btn{flex:0 0 auto;border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:.38rem .8rem;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .15s ease,color .15s ease}
+.city-video-tab-btn:hover{background:rgba(255,255,255,.24)}
+.city-video-tab-btn.active{background:#ffe89e;color:#102342;border-color:#ffe89e}
+.city-video-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:1.1rem;overflow:hidden;background:#050a14;border:1px solid rgba(255,255,255,.22)}
+.city-video-stage iframe,.city-video-stage video{width:100%;height:100%;border:0;display:block}
+.city-video-fallback{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1.5rem;text-align:center}
+.city-video-fallback p{margin:0;max-width:32rem;font-size:.9rem;color:rgba(255,255,255,.88);line-height:1.45}
+.city-video-open-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#ff8c42,#eb4824);color:#fff;font-weight:700;font-size:.86rem;text-decoration:none}
+.city-video-footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.85rem;font-size:.82rem;color:rgba(255,255,255,.82)}
+.city-video-footer a{color:#ffe9b6;font-weight:700;text-decoration:none}
+.city-video-footer a:hover{text-decoration:underline}
+
+
+/* =========================================================
+   MASTER LIQUID GLASS THEME (SELURUH HALAMAN & EDITOR)
+   ========================================================= */
+:root {
+  --lg-surface: rgba(255, 255, 255, 0.16);
+  --lg-surface-hover: rgba(255, 255, 255, 0.24);
+  --lg-surface-strong: rgba(255, 255, 255, 0.22);
+  --lg-dark-glass: rgba(12, 24, 48, 0.42);
+  --lg-dark-glass-strong: rgba(10, 20, 42, 0.56);
+  --lg-border: rgba(255, 255, 255, 0.48);
+  --lg-border-subtle: rgba(255, 255, 255, 0.28);
+  --lg-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  --lg-shadow: 0 14px 36px rgba(4, 10, 24, 0.24), 0 2px 8px rgba(255, 255, 255, 0.14);
+  --lg-blur: blur(22px) saturate(165%) contrast(105%);
+  --lg-blur-heavy: blur(28px) saturate(175%) contrast(106%);
+}
+
+/* Efek Liquid Glass menyeluruh pada kartu, tombol, pil, dan panel */
+.glass-panel,
+.glass-pill,
+.ecom-card,
+.destination-card,
+.city-card,
+.product-card,
+.category-card,
+.store-hero,
+.city-search-box,
+.city-hero,
+.shop-filter-bar,
+.shop-empty,
+.modal-card,
+.destination-editor-modal,
+.city-editor-modal,
+.shop-editor,
+.lg-sb-modal,
+.mte-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.11) 52%,
+    rgba(190, 218, 255, 0.16) 100%
+  ) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-shadow), var(--lg-highlight) !important;
+}
+
+.glass-pill:hover,
+.ecom-card:hover,
+.destination-card:hover,
+.city-card:hover,
+.product-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(205, 228, 255, 0.22) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Panel & Drawer Editor menjadi Liquid Glass transparan */
+.editor-panel,
+.shop-editor,
+.destination-editor-modal,
+.city-editor-modal,
+.lg-sb-modal,
+.mte-modal {
+  background: linear-gradient(
+    150deg,
+    rgba(24, 44, 82, 0.62) 0%,
+    rgba(14, 28, 56, 0.54) 55%,
+    rgba(32, 62, 112, 0.58) 100%
+  ) !important;
+  backdrop-filter: var(--lg-blur-heavy) !important;
+  -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: #ffffff !important;
+  box-shadow: 0 24px 64px rgba(3, 8, 20, 0.42), var(--lg-highlight) !important;
+}
+
+.editor-panel h1,
+.editor-panel h2,
+.editor-panel h3,
+.editor-panel h4,
+.editor-panel label,
+.editor-panel p,
+.editor-panel span,
+.shop-editor h1,
+.shop-editor h2,
+.shop-editor h3,
+.shop-editor h4,
+.shop-editor label,
+.shop-editor p,
+.shop-editor span,
+.destination-editor-modal h2,
+.destination-editor-modal h3,
+.destination-editor-modal label,
+.destination-editor-modal p,
+.city-editor-modal h2,
+.city-editor-modal h3,
+.city-editor-modal label,
+.city-editor-modal p,
+.lg-sb-modal h3,
+.lg-sb-modal p,
+.lg-sb-modal label {
+  color: #ffffff !important;
+}
+
+/* Input, Select, dan Textarea di dalam Panel Edit ikut transparan Liquid Glass */
+.editor-panel input[type="text"],
+.editor-panel input[type="url"],
+.editor-panel input[type="number"],
+.editor-panel input[type="email"],
+.editor-panel input[type="password"],
+.editor-panel textarea,
+.editor-panel select,
+.shop-editor input,
+.shop-editor textarea,
+.shop-editor select,
+.destination-editor-modal input,
+.destination-editor-modal textarea,
+.destination-editor-modal select,
+.city-editor-modal input,
+.city-editor-modal textarea,
+.city-editor-modal select,
+.lg-sb-modal input,
+.mte-modal input,
+.mte-modal textarea {
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.editor-panel input::placeholder,
+.editor-panel textarea::placeholder,
+.shop-editor input::placeholder,
+.shop-editor textarea::placeholder,
+.destination-editor-modal input::placeholder,
+.destination-editor-modal textarea::placeholder,
+.city-editor-modal input::placeholder,
+.city-editor-modal textarea::placeholder,
+.lg-sb-modal input::placeholder {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.editor-panel select option,
+.shop-editor select option,
+.destination-editor-modal select option,
+.city-editor-modal select option {
+  background: #14274c;
+  color: #ffffff;
+}
+
+/* Tombol-tombol di dalam Panel Edit & Kontrol Floating menjadi Liquid Glass */
+.editor-panel button,
+.shop-editor button,
+.destination-editor-modal button,
+.city-editor-modal button,
+.lg-sb-modal button,
+.mte-btn,
+.lg-dots-btn,
+.lg-dots-popover {
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+}
+
+.lg-dots-btn {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(4, 10, 24, 0.22), var(--lg-highlight) !important;
+}
+
+.lg-dots-popover {
+  background: rgba(16, 32, 64, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow: 0 16px 40px rgba(3, 8, 20, 0.36), var(--lg-highlight) !important;
+}
+
+.mte-btn {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.46) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(4, 10, 24, 0.24), var(--lg-highlight) !important;
+}
+
+.mte-btn.is-active {
+  background: rgba(110, 175, 255, 0.34) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Backdrop Modal & Drawer tetap transparan blur agar latar belakang kaca terlihat */
+.modal-backdrop,
+.editor-drawer,
+.destination-modal-backdrop,
+.city-modal-backdrop,
+.lg-sb-modal-backdrop,
+.mte-modal-backdrop {
+  background: rgba(6, 14, 30, 0.36) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+}

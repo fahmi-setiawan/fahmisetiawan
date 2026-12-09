@@ -1,0 +1,247 @@
+:root{--glass-blur:22px;--glass-white:rgba(255,255,255,.28);--ink:#101a31}
+*{box-sizing:border-box}html{min-height:100%;-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--ink);background:#4969aa;overflow-x:hidden}
+.shop-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(38,75,155,.12),rgba(19,39,77,.08) 42%,rgba(7,20,43,.25)),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=90") center 46%/cover no-repeat;transform:scale(1.02)}
+.shop-background:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,67,151,.22),transparent 35%,rgba(13,31,60,.18))}
+.shop-shell{width:min(100% - 48px,1060px);margin:0 auto;padding:38px 0 70px}.shop-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;color:white}.shop-heading-wrap{display:flex;align-items:center;gap:16px}.back-glass{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;text-decoration:none;color:#14223c;font-size:32px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px)}
+.shop-header h1{font-size:clamp(2.8rem,6vw,4.4rem);line-height:1;font-weight:800;letter-spacing:-.055em;margin:0;text-shadow:0 3px 20px rgba(10,25,60,.18)}.shop-header p{margin:9px 0 0;font-size:clamp(.9rem,1.6vw,1.12rem);font-weight:500;text-shadow:0 2px 10px rgba(10,25,60,.25)}
+.search-glass,.cart-float{border:1px solid rgba(255,255,255,.8);background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(222,233,255,.34));backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:0 12px 30px rgba(18,35,77,.2),inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 8px rgba(130,164,225,.25)}.search-glass{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;cursor:pointer}.search-glass svg{width:29px;height:29px;fill:none;stroke:#10203c;stroke-width:1.9;stroke-linecap:round}
+.search-row{margin:-12px 0 22px}.search-row input{width:100%;height:48px;border:1px solid rgba(255,255,255,.8);border-radius:18px;padding:0 18px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);font:inherit;color:#17223b;outline:none}
+.category-tabs{display:flex;gap:12px;overflow-x:auto;padding:0 0 8px;margin-bottom:20px;scrollbar-width:none}.category-tabs::-webkit-scrollbar{display:none}.category-tab{flex:0 0 auto;min-width:96px;padding:13px 23px;border-radius:999px;border:1px solid rgba(255,255,255,.7);color:#17233e;font-family:inherit;font-size:1rem;font-weight:500;background:rgba(226,235,255,.34);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:0 8px 22px rgba(15,32,70,.14),inset 0 1px 2px rgba(255,255,255,.8);cursor:pointer;transition:.2s}.category-tab.active{background:rgba(255,255,255,.88);box-shadow:0 8px 20px rgba(17,35,74,.16),inset 0 1px 2px white}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.product-card{position:relative;min-height:192px;border-radius:clamp(25px,3vw,42px);padding:22px 22px 16px;background:linear-gradient(135deg,rgba(255,255,255,.47),rgba(240,246,255,.22) 55%,rgba(210,226,255,.32));border:1.5px solid rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:0 14px 34px rgba(12,28,62,.2),inset 0 2px 3px rgba(255,255,255,.88),inset 0 -2px 7px rgba(194,214,255,.35);display:grid;grid-template-columns:minmax(105px,.9fr) 1.1fr;align-items:center;gap:12px;overflow:hidden}.product-copy{grid-column:2;grid-row:1;align-self:start;padding-top:3px;z-index:1}.product-kicker{font-size:.9rem;margin:0 0 5px;color:rgba(15,25,45,.84)}.product-name{font-size:clamp(1.12rem,2vw,1.55rem);line-height:1.15;margin:0 0 13px;font-weight:800;letter-spacing:-.035em;color:#111a2d}.product-price{font-size:1.15rem;font-weight:700;margin:0;color:#101827}.product-art{grid-column:1;grid-row:1;align-self:end;justify-self:center;width:100%;height:150px;display:flex;align-items:flex-end;justify-content:center;position:relative}.bottle{position:relative;width:82px;height:112px;border-radius:13px 13px 20px 20px;background:linear-gradient(90deg,rgba(255,255,255,.7),var(--bottle-light) 20%,var(--bottle-color) 48%,var(--bottle-dark) 82%,rgba(255,255,255,.65));box-shadow:inset 5px 0 8px rgba(255,255,255,.65),inset -7px 0 10px rgba(0,0,0,.17),0 9px 15px rgba(15,25,50,.2);border:1px solid rgba(255,255,255,.65)}.bottle:before{content:"";position:absolute;width:56px;height:22px;left:12px;top:-19px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#fff,var(--bottle-light),var(--bottle-dark),#fff);border:1px solid rgba(255,255,255,.8);box-shadow:0 3px 5px rgba(0,0,0,.15)}.bottle:after{content:"";position:absolute;left:7px;right:7px;top:35px;height:53px;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.32)}.bottle-number{position:absolute;z-index:1;top:45px;left:0;right:0;text-align:center;color:white;font-weight:700;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.25)}.bottle-label{position:absolute;z-index:1;bottom:8px;left:2px;right:2px;text-align:center;color:rgba(255,255,255,.95);font-size:8px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.3)}.add-product{position:absolute;right:16px;bottom:14px;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.92);background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(220,233,255,.42));backdrop-filter:blur(18px);box-shadow:0 7px 17px rgba(14,28,61,.2),inset 0 1px 3px white;color:#24324c;font-size:30px;line-height:1;cursor:pointer;z-index:2}.add-product.added{font-size:23px;background:rgba(221,255,235,.82)}.empty-state{text-align:center;padding:36px;color:white;text-shadow:0 2px 10px #1b315a}
+.cart-float{position:fixed;right:22px;bottom:22px;display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;text-decoration:none;color:#17233e;font-weight:800}.cart-float svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.cart-float span{min-width:20px;text-align:center}
+@media(max-width:640px){.shop-shell{width:calc(100% - 28px);padding:28px 0 76px}.shop-header{margin-bottom:24px}.shop-heading-wrap{gap:11px}.back-glass{display:flex;width:39px;height:39px;font-size:28px}.shop-header h1{font-size:2.65rem}.search-glass{width:54px;height:54px}.search-glass svg{width:24px;height:24px}.category-tabs{gap:8px;margin-bottom:14px}.category-tab{min-width:auto;padding:11px 18px;font-size:.9rem}.product-grid{gap:10px}.product-card{min-height:250px;padding:16px 12px 12px;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;border-radius:31px}.product-copy{grid-column:1;grid-row:1;text-align:center;padding:0 2px}.product-kicker{font-size:.77rem}.product-name{font-size:1.18rem;margin-bottom:8px}.product-price{font-size:1rem}.product-art{grid-column:1;grid-row:2;height:122px;align-self:end}.bottle{transform:scale(.83);transform-origin:bottom center}.add-product{width:48px;height:48px;right:10px;bottom:10px;font-size:26px}.cart-float{right:14px;bottom:14px}}
+@media(min-width:900px){.product-card{min-height:194px}.product-art{height:150px}.bottle{width:90px;height:116px}}
+
+/* Shop editor dan kartu produk yang dapat diklik */
+.shop-header-actions{display:flex;align-items:center;gap:12px}.shop-edit-toggle{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.26);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:white;font:600 .9rem "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:inset 0 1px 2px rgba(255,255,255,.65),0 8px 22px rgba(15,32,70,.15)}
+.product-card-link{color:inherit;text-decoration:none;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}.product-card-link:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(12,28,62,.28),inset 0 2px 3px rgba(255,255,255,.9)}.product-card-link:focus-visible{outline:3px solid white;outline-offset:4px}.product-photo{grid-column:1;grid-row:1;align-self:center;height:145px}.product-photo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(15,25,50,.18))}.add-product{display:grid;place-items:center;text-decoration:none}
+.shop-editor{margin:30px 0 50px;padding:25px;border:1px solid rgba(255,255,255,.78);border-radius:28px;background:rgba(12,27,57,.62);color:white;backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);box-shadow:0 20px 55px rgba(5,15,38,.3)}.shop-editor[hidden]{display:none}.shop-editor-heading,.admin-list-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.shop-editor-heading h2{margin:0;font-size:1.7rem}.shop-editor-heading p{margin:6px 0 0;color:rgba(255,255,255,.72);font-size:.88rem}.editor-eyebrow{font-size:.7rem!important;letter-spacing:.16em;font-weight:800;color:#c9dcff!important;margin:0 0 6px!important}.editor-close{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:white;border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer}.product-form{margin:22px 0;padding:20px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}.product-form h3,.admin-list-heading h3{margin:0 0 15px;font-size:1.05rem}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product-form label{display:flex;flex-direction:column;gap:7px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.88)}.product-form input:not([type=color]){width:100%;height:43px;padding:0 12px;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.88);color:#14213b;font:500 .86rem "Plus Jakarta Sans",sans-serif;outline:none}.product-form input:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16)}.form-wide{grid-column:1/-1}.color-options{margin-top:16px;color:rgba(255,255,255,.9);font-size:.85rem}.color-options summary{cursor:pointer}.color-grid{margin-top:12px}.product-form input[type=color]{width:100%;height:38px;border:0;background:transparent;cursor:pointer}.form-actions{display:flex;gap:10px;margin-top:18px}.save-product-btn,.cancel-product-btn,.mini-btn{border:0;border-radius:12px;padding:11px 16px;font:700 .85rem "Plus Jakarta Sans",sans-serif;cursor:pointer}.save-product-btn{background:#fff;color:#15213a}.cancel-product-btn{background:rgba(255,255,255,.16);color:white;border:1px solid rgba(255,255,255,.28)}.admin-list-heading{align-items:center;margin:24px 0 12px}.admin-list-heading h3{margin:0}.admin-list-heading span{font-size:.75rem;color:rgba(255,255,255,.65)}.admin-product-list{display:grid;gap:9px}.admin-product-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16)}.admin-product-info{display:grid;gap:4px;min-width:0}.admin-product-info strong{font-size:.88rem}.admin-product-info small{font-size:.75rem;color:rgba(255,255,255,.68)}.admin-product-actions{display:flex;gap:7px;flex-shrink:0}.mini-btn{padding:8px 11px;background:rgba(255,255,255,.88);color:#15213a}.mini-btn.danger{background:rgba(255,110,125,.2);color:white;border:1px solid rgba(255,150,160,.5)}.admin-empty{color:rgba(255,255,255,.7);font-size:.85rem}.shop-toast{position:fixed;z-index:20;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:rgba(10,24,49,.88);border:1px solid rgba(255,255,255,.4);color:white;font-size:.85rem;backdrop-filter:blur(18px);transition:.2s;pointer-events:none}.shop-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.shop-header-actions{gap:7px}.shop-edit-toggle{padding:11px 12px;font-size:.76rem}.shop-editor{padding:17px 13px;border-radius:22px}.form-grid{grid-template-columns:1fr}.form-wide{grid-column:auto}.admin-list-heading{align-items:flex-start;flex-direction:column}.admin-product-row{align-items:flex-start;flex-direction:column}.admin-product-actions{width:100%}.admin-product-actions button{flex:1}.product-photo{height:120px}}
+
+/* Separate category and product management */
+.category-manager{margin:0 0 22px;padding:18px;border:1px solid rgba(255,255,255,.38);border-radius:22px;background:rgba(255,255,255,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.category-form{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.category-form input{flex:1;min-width:190px;border:1px solid rgba(255,255,255,.55);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.72);font:inherit;color:#17223b}
+.category-admin-list{display:grid;gap:8px}
+.product-form select{width:100%;border:1px solid rgba(255,255,255,.55);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.72);font:inherit;color:#17223b}
+.image-preview-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px;border-radius:14px;background:rgba(255,255,255,.16)}
+.image-preview-wrap img{width:100px;height:100px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.65)}
+.product-form label small{display:block;margin-top:6px;opacity:.7;font-size:.78rem}
+
+
+/* Editor ditampilkan sebagai modal di tengah layar, bukan memanjang di bawah halaman. */
+body.shop-editor-open{overflow:hidden}
+body.shop-editor-open::before{content:"";position:fixed;inset:0;z-index:99;background:rgba(5,13,31,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.shop-editor{position:fixed;z-index:100;top:50%;left:50%;transform:translate(-50%,-50%);width:min(920px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;margin:0;padding:25px;overscroll-behavior:contain}
+.shop-editor[hidden]{display:none}
+.shop-editor-heading{position:sticky;top:-25px;z-index:3;margin:-25px -25px 20px;padding:20px 25px;background:rgba(12,27,57,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:27px 27px 0 0}
+@media(max-width:640px){.shop-editor{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:16px}.shop-editor-heading{top:-16px;margin:-16px -16px 16px;padding:15px 16px;border-radius:20px 20px 0 0}}
+
+
+/* =========================================================
+   MASTER LIQUID GLASS THEME (SELURUH HALAMAN & EDITOR)
+   ========================================================= */
+:root {
+  --lg-surface: rgba(255, 255, 255, 0.16);
+  --lg-surface-hover: rgba(255, 255, 255, 0.24);
+  --lg-surface-strong: rgba(255, 255, 255, 0.22);
+  --lg-dark-glass: rgba(12, 24, 48, 0.42);
+  --lg-dark-glass-strong: rgba(10, 20, 42, 0.56);
+  --lg-border: rgba(255, 255, 255, 0.48);
+  --lg-border-subtle: rgba(255, 255, 255, 0.28);
+  --lg-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  --lg-shadow: 0 14px 36px rgba(4, 10, 24, 0.24), 0 2px 8px rgba(255, 255, 255, 0.14);
+  --lg-blur: blur(22px) saturate(165%) contrast(105%);
+  --lg-blur-heavy: blur(28px) saturate(175%) contrast(106%);
+}
+
+/* Efek Liquid Glass menyeluruh pada kartu, tombol, pil, dan panel */
+.glass-panel,
+.glass-pill,
+.ecom-card,
+.destination-card,
+.city-card,
+.product-card,
+.category-card,
+.store-hero,
+.city-search-box,
+.city-hero,
+.shop-filter-bar,
+.shop-empty,
+.modal-card,
+.destination-editor-modal,
+.city-editor-modal,
+.shop-editor,
+.lg-sb-modal,
+.mte-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.11) 52%,
+    rgba(190, 218, 255, 0.16) 100%
+  ) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-shadow), var(--lg-highlight) !important;
+}
+
+.glass-pill:hover,
+.ecom-card:hover,
+.destination-card:hover,
+.city-card:hover,
+.product-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(205, 228, 255, 0.22) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Panel & Drawer Editor menjadi Liquid Glass transparan */
+.editor-panel,
+.shop-editor,
+.destination-editor-modal,
+.city-editor-modal,
+.lg-sb-modal,
+.mte-modal {
+  background: linear-gradient(
+    150deg,
+    rgba(24, 44, 82, 0.62) 0%,
+    rgba(14, 28, 56, 0.54) 55%,
+    rgba(32, 62, 112, 0.58) 100%
+  ) !important;
+  backdrop-filter: var(--lg-blur-heavy) !important;
+  -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: #ffffff !important;
+  box-shadow: 0 24px 64px rgba(3, 8, 20, 0.42), var(--lg-highlight) !important;
+}
+
+.editor-panel h1,
+.editor-panel h2,
+.editor-panel h3,
+.editor-panel h4,
+.editor-panel label,
+.editor-panel p,
+.editor-panel span,
+.shop-editor h1,
+.shop-editor h2,
+.shop-editor h3,
+.shop-editor h4,
+.shop-editor label,
+.shop-editor p,
+.shop-editor span,
+.destination-editor-modal h2,
+.destination-editor-modal h3,
+.destination-editor-modal label,
+.destination-editor-modal p,
+.city-editor-modal h2,
+.city-editor-modal h3,
+.city-editor-modal label,
+.city-editor-modal p,
+.lg-sb-modal h3,
+.lg-sb-modal p,
+.lg-sb-modal label {
+  color: #ffffff !important;
+}
+
+/* Input, Select, dan Textarea di dalam Panel Edit ikut transparan Liquid Glass */
+.editor-panel input[type="text"],
+.editor-panel input[type="url"],
+.editor-panel input[type="number"],
+.editor-panel input[type="email"],
+.editor-panel input[type="password"],
+.editor-panel textarea,
+.editor-panel select,
+.shop-editor input,
+.shop-editor textarea,
+.shop-editor select,
+.destination-editor-modal input,
+.destination-editor-modal textarea,
+.destination-editor-modal select,
+.city-editor-modal input,
+.city-editor-modal textarea,
+.city-editor-modal select,
+.lg-sb-modal input,
+.mte-modal input,
+.mte-modal textarea {
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.editor-panel input::placeholder,
+.editor-panel textarea::placeholder,
+.shop-editor input::placeholder,
+.shop-editor textarea::placeholder,
+.destination-editor-modal input::placeholder,
+.destination-editor-modal textarea::placeholder,
+.city-editor-modal input::placeholder,
+.city-editor-modal textarea::placeholder,
+.lg-sb-modal input::placeholder {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.editor-panel select option,
+.shop-editor select option,
+.destination-editor-modal select option,
+.city-editor-modal select option {
+  background: #14274c;
+  color: #ffffff;
+}
+
+/* Tombol-tombol di dalam Panel Edit & Kontrol Floating menjadi Liquid Glass */
+.editor-panel button,
+.shop-editor button,
+.destination-editor-modal button,
+.city-editor-modal button,
+.lg-sb-modal button,
+.mte-btn,
+.lg-dots-btn,
+.lg-dots-popover {
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+}
+
+.lg-dots-btn {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(4, 10, 24, 0.22), var(--lg-highlight) !important;
+}
+
+.lg-dots-popover {
+  background: rgba(16, 32, 64, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow: 0 16px 40px rgba(3, 8, 20, 0.36), var(--lg-highlight) !important;
+}
+
+.mte-btn {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.46) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(4, 10, 24, 0.24), var(--lg-highlight) !important;
+}
+
+.mte-btn.is-active {
+  background: rgba(110, 175, 255, 0.34) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Backdrop Modal & Drawer tetap transparan blur agar latar belakang kaca terlihat */
+.modal-backdrop,
+.editor-drawer,
+.destination-modal-backdrop,
+.city-modal-backdrop,
+.lg-sb-modal-backdrop,
+.mte-modal-backdrop {
+  background: rgba(6, 14, 30, 0.36) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+}

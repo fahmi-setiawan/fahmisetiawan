@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>document.documentElement.classList.add("lg-admin-pending");</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temukan Tempat Wisata &amp; Cafe — My space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="city.css">
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="shared-background.css" />
+</head>
+<body data-page="city">
+<div class="bg-stage" id="bgStage" aria-hidden="true"><img id="bgImage" class="bg-media bg-image" alt=""><video id="bgVideo" class="bg-media bg-video" autoplay muted loop playsinline></video><div id="bgOverlay" class="bg-overlay"></div></div>
+<main class="city-app">
+<header class="city-header">
+  <a class="city-location-pill" href="destinations.html" aria-label="Kembali ke destinasi">⌖ <span id="cityLocation">Medan, Sumut</span> <span>⌄</span></a>
+
+</header>
+<div class="city-search-row">
+  <label class="city-search glass-pill"><span>⌕</span><input id="citySearch" type="search" placeholder="Cari wisata, cafe, atau lokasi..."></label>
+  <button class="city-filter glass-pill" id="cityFilter" type="button" aria-label="Filter">☷</button>
+</div>
+<nav class="city-categories" id="cityCategories">
+  <button class="active" data-category="Semua">Semua</button>
+  <button data-category="Wisata Alam">Wisata Alam</button>
+  <button data-category="Cafe &amp; Kuliner">Cafe &amp; Kuliner</button>
+  <button data-category="Wisata Budaya">Wisata Budaya</button>
+  <button data-category="Spot Foto">Spot Foto</button>
+  <button data-category="Wisata Pantai">Wisata Pantai</button>
+  <button data-category="Lainnya">Lainnya</button>
+</nav>
+<section class="city-recommendations glass-panel">
+  <div class="city-section-heading">
+    <div>
+      <h2>Rekomendasi Untukmu</h2>
+      <span id="cityResultCount"></span>
+    </div>
+    <button class="city-add-inline-btn" id="quickAddPlaceBtn" type="button">+ Tambah Tempat</button>
+  </div>
+  <div class="city-place-grid" id="cityPlaces"></div>
+</section>
+
+</main>
+
+<!-- Modal Kelola (Tambah / Edit / Hapus) Tempat Wisata & Cafe -->
+<div class="city-modal-backdrop" id="cityEditorModal" aria-hidden="true">
+  <section class="city-editor-modal" role="dialog" aria-modal="true" aria-labelledby="cityEditorTitle">
+    <header class="city-editor-header">
+      <div>
+        <span class="city-editor-kicker">PENGATURAN TEMPAT WISATA &amp; CAFE</span>
+        <h2 id="cityEditorTitle">Kelola Tempat di <span id="cityEditorCityName">Medan</span></h2>
+      </div>
+      <button class="city-modal-close" id="closeCityEditor" type="button" aria-label="Tutup">×</button>
+    </header>
+
+    <div class="city-editor-tabs">
+      <button type="button" class="city-tab active" data-city-tab="list">Daftar Tempat</button>
+      <button type="button" class="city-tab" data-city-tab="form" id="cityFormTabBtn">+ Tambah Tempat</button>
+      <button type="button" class="city-tab" data-city-tab="categories" id="cityCategoriesTabBtn">Kategori</button>
+    </div>
+
+    <div class="city-editor-panel" id="cityListPanel">
+      <div class="city-list-toolbar">
+        <span id="cityManageCount">0 tempat tersimpan</span>
+        <button type="button" class="city-reset-btn" id="resetCityPlacesBtn" title="Kembalikan data bawaan kota ini">Reset Bawaan</button>
+      </div>
+      <div id="cityManageList" class="city-manage-list"></div>
+    </div>
+
+    <div class="city-editor-panel" id="cityFormPanel" hidden>
+      <form id="cityPlaceForm" class="city-place-form">
+        <input type="hidden" id="placeId" />
+
+        <label>
+          Nama Tempat Wisata / Cafe *
+          <input id="placeName" type="text" required maxlength="90" placeholder="Contoh: Kopi Senja Rooftop / Bukit Indah" />
+        </label>
+
+        <div class="city-form-row">
+          <label>
+            Kategori *
+            <select id="placeCategory" required></select>
+          </label>
+
+          <label>
+            Rating (1.0 - 5.0)
+            <input id="placeRating" type="number" step="0.1" min="1" max="5" placeholder="4.8" />
+          </label>
+        </div>
+
+        <label>
+          Deskripsi Singkat *
+          <textarea id="placeDescription" required rows="3" maxlength="240" placeholder="Ceritakan suasana, menu favorit, atau daya tarik tempat ini..."></textarea>
+        </label>
+
+        <label>
+          Foto Tempat (Upload Gambar atau URL)
+          <input id="placeImageUrl" type="text" placeholder="Tempel URL gambar (https://...) atau pilih file di bawah" />
+        </label>
+
+        <div class="city-file-upload-row">
+          <label class="city-file-btn">
+            📁 Pilih Foto dari Perangkat
+            <input id="placeImageFile" type="file" accept="image/*" hidden />
+          </label>
+          <button type="button" class="city-clear-img-btn" id="clearPlaceImageBtn">Hapus Foto</button>
+        </div>
+
+        <div class="city-image-preview-wrap" id="placeImagePreviewWrap" hidden>
+          <img id="placeImagePreview" alt="Preview foto tempat" />
+        </div>
+
+        <div class="city-video-fields-group">
+          <label>
+            Link Video Sosial Media / Video Wisata (Bisa Lebih dari 1)
+            <div class="city-video-add-row">
+              <input id="placeVideoInput" type="url" placeholder="Tempel URL YouTube, TikTok, Instagram, Facebook, atau .mp4" />
+              <button type="button" class="city-add-video-btn" id="addPlaceVideoBtn">+ Tambah Link</button>
+            </div>
+            <small class="city-video-help">Anda bisa menambahkan beberapa link video sekaligus (pisahkan dengan koma/baris baru saat menempel, atau klik + Tambah Link satu per satu).</small>
+          </label>
+          <div class="city-video-list" id="placeVideoList"></div>
+        </div>
+
+        <label>
+          Link Google Maps (Opsional)
+          <input id="placeMapUrl" type="url" placeholder="https://maps.google.com/... (otomatis dibuat jika kosong)" />
+        </label>
+
+        <div class="city-form-actions">
+          <button type="button" class="city-btn-cancel" id="cancelCityForm">Batal</button>
+          <button type="submit" class="city-btn-save" id="saveCityPlaceBtn">Simpan Tempat</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="city-editor-panel" id="cityCategoriesPanel" hidden>
+      <form id="cityCategoryForm" class="city-category-form">
+        <label>
+          Nama Kategori Baru
+          <div class="city-category-input-row">
+            <input id="newCategoryName" type="text" maxlength="40" placeholder="Contoh: Glamping, Oleh-Oleh, Waterpark..." />
+            <button type="submit" class="city-btn-save">+ Tambah</button>
+          </div>
+        </label>
+      </form>
+      <div class="city-list-toolbar" style="margin-top:.85rem">
+        <span id="cityCategoryCount">0 kategori</span>
+        <button type="button" class="city-reset-btn" id="resetCityCategoriesBtn" title="Kembalikan kategori bawaan">Reset Kategori</button>
+      </div>
+      <div id="cityCategoryList" class="city-category-list"></div>
+    </div>
+
+    <p class="city-editor-note">Semua perubahan (tempat &amp; kategori) otomatis tersimpan di browser/perangkat ini.</p>
+  </section>
+</div>
+
+<!-- Modal Pemutar Multi-Video Wisata -->
+<div class="city-video-backdrop" id="cityVideoModal" aria-hidden="true">
+  <section class="city-video-modal" role="dialog" aria-modal="true" aria-labelledby="cityVideoTitle">
+    <header class="city-video-header">
+      <div>
+        <span class="city-video-kicker" id="cityVideoPlatform">VIDEO WISATA</span>
+        <h2 id="cityVideoTitle">Judul Wisata</h2>
+      </div>
+      <button class="city-video-close" id="closeCityVideoModal" type="button" aria-label="Tutup video">×</button>
+    </header>
+    <div class="city-video-switcher" id="cityVideoSwitcher" hidden></div>
+    <div class="city-video-stage" id="cityVideoStage"></div>
+    <footer class="city-video-footer">
+      <span id="cityVideoCaption"></span>
+      <a id="cityVideoExternalLink" href="#" target="_blank" rel="noopener noreferrer">Buka di Sosmed ↗</a>
+    </footer>
+  </section>
+</div>
+
+<script src="city.js"></script>
+<script src="text-editor.js"></script>
+<script src="supabase-config.example.js"></script>
+<script src="supabase-admin.js"></script>
+<script src="shared-background.js"></script>
+</body></html>

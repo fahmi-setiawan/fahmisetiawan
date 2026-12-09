@@ -1,0 +1,924 @@
+/* Premium Liquid Glass refresh — visual layer only; existing behavior and layout remain intact. */
+:root {
+  --premium-ink: #f7f9ff;
+  --premium-muted: rgba(235, 242, 255, .76);
+  --premium-line: rgba(226, 238, 255, .25);
+  --premium-glass: rgba(19, 34, 62, .40);
+  --premium-glass-strong: rgba(12, 25, 49, .72);
+  --premium-blue: #91bdff;
+  --premium-shadow: 0 24px 70px rgba(2, 8, 23, .34);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  color: var(--premium-ink);
+  background-color: #081326;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.bg-stage {
+  background:
+    radial-gradient(ellipse at 14% 10%, rgba(67, 130, 231, .40), transparent 36%),
+    radial-gradient(ellipse at 88% 24%, rgba(128, 104, 224, .27), transparent 34%),
+    linear-gradient(145deg, #071326 0%, #142b50 48%, #101a35 100%);
+}
+.bg-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 13, 29, .10), rgba(5, 13, 29, .42));
+}
+.bg-overlay {
+  background: linear-gradient(135deg, rgba(5, 12, 27, .28), rgba(9, 19, 39, .44));
+}
+
+/* Consistent premium glass surfaces */
+.glass-pill, .glass-panel, .ecom-card, .destination-card, .city-card,
+.product-card, .category-card, .store-hero, .city-search-box, .city-hero,
+.shop-filter-bar, .shop-empty, .modal-card, .destination-editor-modal,
+.city-editor-modal, .shop-editor, .lg-sb-modal, .mte-modal {
+  border: 1px solid var(--premium-line) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.055) 58%, rgba(112,164,255,.10)) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+  box-shadow: 0 18px 48px rgba(2, 8, 23, .24), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.06) !important;
+}
+.glass-pill, .ecom-card, .destination-card, .city-card, .product-card,
+.city-categories button, .city-add-inline-btn, .shop-edit-toggle,
+.destination-edit-trigger, .city-manage-pill, .city-location-pill {
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease,
+              border-color .28s ease, background .28s ease !important;
+}
+.glass-pill:hover, .ecom-card:hover, .destination-card:hover, .city-card:hover,
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(208, 229, 255, .58) !important;
+  box-shadow: 0 24px 58px rgba(2,8,23,.34), inset 0 1px 0 rgba(255,255,255,.42) !important;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid rgba(153, 198, 255, .95);
+  outline-offset: 3px;
+}
+
+/* Profile page */
+.bio-app { max-width: 1180px; }
+.top-badge { padding: .72rem 2rem; }
+.top-badge span { letter-spacing: .10em; text-transform: uppercase; font-size: .82rem; }
+.avatar-ring {
+  background: linear-gradient(135deg, rgba(255,255,255,.75), rgba(129,181,255,.18), rgba(255,255,255,.42));
+  box-shadow: 0 0 0 8px rgba(255,255,255,.035), 0 22px 60px rgba(0,0,0,.38), 0 0 44px rgba(113,169,255,.22);
+}
+.avatar-circle { box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.profile-name { letter-spacing: -.045em; text-shadow: 0 8px 32px rgba(0,0,0,.28); }
+.profile-handle, .profile-bio { color: var(--premium-muted); }
+.contact-btn { min-height: 46px; padding-inline: 1.25rem; }
+.social-row a, .social-row button { box-shadow: 0 10px 28px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.35); }
+.bottom-nav { border-radius: 999px; padding: .38rem; }
+
+/* City, destination, and store pages */
+.city-app, .destination-app, .ecom-app, .shop-shell { isolation: isolate; }
+.city-header, .destination-topbar, .ecom-topbar, .shop-header {
+  padding: .75rem 0;
+}
+.city-hero, .store-hero { border-radius: 28px !important; }
+.city-place-card, .destination-card, .product-card { border-radius: 24px !important; overflow: hidden; }
+.city-categories button, .category-tabs button, .destination-bottom-nav a,
+.destination-bottom-nav button { border-radius: 999px; }
+.city-categories button.active, .category-tabs button.active {
+  background: rgba(224,238,255,.92) !important;
+  color: #102544 !important;
+  border-color: rgba(255,255,255,.9) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+.city-search, .search-glass, .back-glass {
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.105) !important;
+}
+.ecom-heading h1, .destination-topbar h1, .shop-heading-wrap h1 {
+  letter-spacing: -.045em;
+}
+
+/* Admin/editor panels */
+.editor-panel, .shop-editor, .destination-editor-modal, .city-editor-modal,
+.lg-sb-modal, .mte-modal {
+  background: linear-gradient(150deg, rgba(18,36,67,.91), rgba(9,22,45,.88)) !important;
+  border-color: rgba(211,230,255,.34) !important;
+  box-shadow: 0 32px 90px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+.editor-header, .shop-editor-heading, .city-editor-header, .destination-editor-header {
+  border-bottom-color: rgba(255,255,255,.13) !important;
+}
+.editor-tab, .destination-tab, .city-tab {
+  border-radius: 13px !important;
+  transition: background .2s ease, transform .2s ease;
+}
+.editor-tab.active, .destination-tab.active, .city-tab.active {
+  background: linear-gradient(135deg, rgba(137,184,255,.34), rgba(104,139,221,.18)) !important;
+  border-color: rgba(183,213,255,.42) !important;
+}
+.editor-panel input, .editor-panel textarea, .editor-panel select,
+.shop-editor input, .shop-editor textarea, .shop-editor select,
+.destination-editor-modal input, .destination-editor-modal textarea,
+.destination-editor-modal select, .city-editor-modal input,
+.city-editor-modal textarea, .city-editor-modal select {
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.095) !important;
+  border-color: rgba(222,236,255,.23) !important;
+}
+.editor-panel input:focus, .editor-panel textarea:focus, .editor-panel select:focus,
+.shop-editor input:focus, .shop-editor textarea:focus, .shop-editor select:focus {
+  border-color: rgba(151,195,255,.8) !important;
+  box-shadow: 0 0 0 3px rgba(113,165,255,.15) !important;
+}
+.primary, .action-btn.primary, .save-product-btn, .city-btn-save, .destination-save {
+  background: linear-gradient(135deg, #dceaff, #91baff) !important;
+  color: #10213d !important;
+  border: 1px solid rgba(255,255,255,.65) !important;
+  box-shadow: 0 10px 26px rgba(69,129,218,.24) !important;
+}
+.icon-close-btn, .editor-close, .city-modal-close, .destination-close {
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+}
+
+@media (max-width: 700px) {
+  .city-app, .destination-app, .ecom-app, .shop-shell { padding-left: 16px; padding-right: 16px; }
+  .glass-panel, .glass-pill { -webkit-backdrop-filter: blur(18px) saturate(155%); backdrop-filter: blur(18px) saturate(155%); }
+  .editor-panel, .shop-editor, .destination-editor-modal, .city-editor-modal { border-radius: 22px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* =========================================================
+   SIGNATURE EDITION — refined, editorial, premium glass UI
+   Visual-only overrides; no layout or interaction logic changed.
+   ========================================================= */
+:root {
+  --premium-ink: #f8faff;
+  --premium-muted: rgba(225, 234, 249, .72);
+  --premium-line: rgba(222, 235, 255, .18);
+  --premium-glass: rgba(14, 27, 49, .42);
+  --premium-glass-strong: rgba(9, 19, 37, .82);
+  --premium-blue: #a9caff;
+  --premium-shadow: 0 28px 90px rgba(2, 8, 22, .42);
+  --premium-radius: 26px;
+}
+
+body {
+  letter-spacing: -.012em;
+  background-color: #080f1e;
+}
+.bg-stage {
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(71, 119, 194, .30), transparent 39%),
+    radial-gradient(ellipse at 86% 18%, rgba(125, 104, 190, .20), transparent 36%),
+    radial-gradient(ellipse at 50% 100%, rgba(24, 69, 112, .26), transparent 48%),
+    linear-gradient(138deg, #070d19 0%, #101e34 48%, #111629 100%);
+}
+.bg-stage::after {
+  background:
+    linear-gradient(180deg, rgba(3, 9, 20, .12), rgba(3, 9, 20, .46)),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.008) 4px);
+}
+.bg-overlay {
+  background: linear-gradient(135deg, rgba(3, 9, 20, .30), rgba(8, 17, 33, .52));
+}
+
+/* Soft, layered glass with a quieter border and stronger depth */
+.glass-pill, .glass-panel, .ecom-card, .destination-card, .city-card,
+.product-card, .category-card, .store-hero, .city-search-box, .city-hero,
+.shop-filter-bar, .shop-empty, .modal-card, .destination-editor-modal,
+.city-editor-modal, .shop-editor, .lg-sb-modal, .mte-modal {
+  border: 1px solid rgba(229, 239, 255, .19) !important;
+  background: linear-gradient(145deg,
+    rgba(255,255,255,.145) 0%,
+    rgba(255,255,255,.055) 44%,
+    rgba(111,157,224,.075) 100%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+  backdrop-filter: blur(30px) saturate(165%);
+  box-shadow: 0 22px 60px rgba(1, 7, 19, .30),
+    inset 0 1px 0 rgba(255,255,255,.27),
+    inset 0 -1px 0 rgba(255,255,255,.035) !important;
+}
+.glass-pill::before, .glass-panel::before, .ecom-card::before,
+.destination-card::before, .city-card::before, .product-card::before {
+  pointer-events: none;
+}
+.glass-pill:hover, .ecom-card:hover, .destination-card:hover,
+.city-card:hover, .product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(206, 226, 255, .38) !important;
+  box-shadow: 0 30px 72px rgba(1,7,19,.38),
+    inset 0 1px 0 rgba(255,255,255,.36) !important;
+}
+
+/* Profile: editorial hierarchy and refined controls */
+.bio-app { max-width: 1240px; padding-inline: clamp(18px, 3vw, 34px); }
+.top-badge-wrap { margin-bottom: clamp(2rem, 6vh, 4.5rem); }
+.top-badge {
+  min-height: 44px;
+  padding: .72rem 1.65rem;
+  border-color: rgba(232,241,255,.24) !important;
+  background: rgba(12,25,45,.40) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+.top-badge span { letter-spacing: .17em; font-size: .70rem; font-weight: 700; }
+.profile-stage { gap: clamp(2rem, 5vw, 5rem); }
+.avatar-ring {
+  padding: 8px;
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(152,193,255,.16) 48%, rgba(255,255,255,.38));
+  box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 28px 80px rgba(0,0,0,.42), 0 0 70px rgba(116,166,240,.18);
+}
+.profile-name { font-weight: 700; line-height: .98; letter-spacing: -.065em; }
+.profile-handle { letter-spacing: .045em; }
+.contact-btn { min-height: 48px; padding-inline: 1.45rem; font-weight: 600; }
+.social-row a, .social-row button { border-color: rgba(236,244,255,.23) !important; }
+.bottom-nav {
+  padding: .42rem;
+  border-color: rgba(236,244,255,.23) !important;
+  background: rgba(8,18,34,.50) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+
+/* Section headers and navigation */
+.city-header, .destination-topbar, .ecom-topbar, .shop-header {
+  border-bottom: 1px solid rgba(229,239,255,.10);
+  margin-bottom: 1.4rem;
+}
+.destination-content > h1, .city-hero h1, .ecom-heading h1,
+.shop-heading-wrap h1 {
+  letter-spacing: -.065em;
+  text-shadow: 0 12px 38px rgba(0,0,0,.20);
+}
+.destination-toolbar p, .city-section-heading span { color: rgba(233,241,255,.70); }
+.destination-circle, .city-profile, .back-glass, .search-glass {
+  border: 1px solid rgba(230,240,255,.22) !important;
+  background: rgba(255,255,255,.09) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+
+/* Cards: cinematic imagery, calm typography, cleaner spacing */
+.city-place-card, .destination-card, .product-card, .ecom-card {
+  border-radius: 25px !important;
+  overflow: hidden;
+  background: rgba(12,25,46,.48) !important;
+}
+.city-place-info, .destination-card-info, .product-card-info {
+  background: linear-gradient(180deg, rgba(10,23,43,.68), rgba(7,17,33,.94));
+}
+.city-place-info h3, .destination-card h3, .product-card h3 { letter-spacing: -.025em; }
+.city-place-info p, .destination-card p, .product-card p { color: rgba(235,242,255,.75); }
+.city-categories button, .category-tabs button,
+.destination-bottom-nav a, .destination-bottom-nav button {
+  border: 1px solid rgba(232,241,255,.17) !important;
+  background: rgba(255,255,255,.075) !important;
+  color: rgba(248,250,255,.88) !important;
+}
+.city-categories button.active, .category-tabs button.active {
+  background: linear-gradient(135deg, #eef5ff, #b9d3fb) !important;
+  color: #142743 !important;
+  box-shadow: 0 10px 28px rgba(91,139,210,.24) !important;
+}
+.city-search, .search-glass, .back-glass {
+  border: 1px solid rgba(232,241,255,.18) !important;
+  background: rgba(255,255,255,.075) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.12) !important;
+}
+
+/* Inputs and admin surfaces */
+.editor-panel, .shop-editor, .destination-editor-modal, .city-editor-modal,
+.lg-sb-modal, .mte-modal {
+  background: linear-gradient(150deg, rgba(17,31,54,.97), rgba(7,16,31,.97)) !important;
+  border: 1px solid rgba(218,233,255,.22) !important;
+  box-shadow: 0 38px 110px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.editor-panel input, .editor-panel textarea, .editor-panel select,
+.shop-editor input, .shop-editor textarea, .shop-editor select,
+.destination-editor-modal input, .destination-editor-modal textarea,
+.destination-editor-modal select, .city-editor-modal input,
+.city-editor-modal textarea, .city-editor-modal select {
+  color: #f5f8ff !important;
+  background: rgba(255,255,255,.065) !important;
+  border: 1px solid rgba(221,235,255,.17) !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.12);
+}
+.editor-panel input::placeholder, .editor-panel textarea::placeholder,
+.shop-editor input::placeholder, .shop-editor textarea::placeholder { color: rgba(226,237,255,.48); }
+.primary, .action-btn.primary, .save-product-btn, .city-btn-save, .destination-save {
+  background: linear-gradient(135deg, #f1f6ff 0%, #b5d1fb 100%) !important;
+  color: #10223e !important;
+  border: 1px solid rgba(255,255,255,.75) !important;
+  box-shadow: 0 12px 30px rgba(82,137,219,.22), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+button, a, input, textarea, select { transition-timing-function: cubic-bezier(.2,.75,.25,1); }
+button:active, .glass-pill:active { transform: translateY(1px) scale(.985); }
+
+@media (max-width: 700px) {
+  .bio-app { padding-inline: 16px; }
+  .top-badge-wrap { margin-bottom: 2rem; }
+  .profile-stage { gap: 1.5rem; }
+  .city-place-card, .destination-card, .product-card { border-radius: 21px !important; }
+  .glass-pill, .glass-panel { -webkit-backdrop-filter: blur(20px) saturate(155%); backdrop-filter: blur(20px) saturate(155%); }
+}
+
+/* =========================================================
+   COMPACT FLUID LIQUID GLASS — adaptive sizing for every device
+   Content-first sizing, softer rounded surfaces, and safe grids.
+   ========================================================= */
+:root {
+  --ui-space: clamp(.55rem, 1.35vw, 1rem);
+  --ui-radius: clamp(1.15rem, 2.3vw, 1.8rem);
+  --ui-radius-card: clamp(1.25rem, 2.8vw, 2rem);
+  --ui-control-height: clamp(2.35rem, 4.2vw, 2.85rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { width: 100%; min-width: 320px; overflow-x: clip; }
+body { width: 100%; min-width: 320px; overflow-x: clip; }
+img, video, svg { max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+
+/* Main shells use available space instead of fixed-looking widths */
+.bio-app, .city-app, .destination-app, .ecom-app, .shop-shell {
+  width: min(100%, 1120px);
+  min-width: 0;
+  padding-left: clamp(.75rem, 2.4vw, 1.65rem);
+  padding-right: clamp(.75rem, 2.4vw, 1.65rem);
+}
+.bio-app { gap: clamp(.85rem, 2.2vh, 1.5rem); }
+.profile-stage { min-width: 0; gap: clamp(.9rem, 2.4vw, 2rem); }
+.profile-details, .identity-block, .contact-row, .social-row,
+.ecom-center, .ecom-grid, .city-content, .destination-content,
+.shop-shell > *, .editor-panel, .editor-panel > * { min-width: 0; }
+.profile-name, .profile-handle, .profile-bio,
+.ecom-card, .city-place-info, .destination-card, .product-card {
+  overflow-wrap: anywhere;
+}
+
+/* Smaller, softer glass surfaces that grow only when their content needs it */
+.glass-pill, .glass-panel, .ecom-card, .destination-card, .city-card,
+.product-card, .category-card, .store-hero, .city-search-box, .city-hero,
+.shop-filter-bar, .shop-empty, .modal-card, .destination-editor-modal,
+.city-editor-modal, .shop-editor, .lg-sb-modal, .mte-modal {
+  border-radius: var(--ui-radius-card) !important;
+  max-width: 100%;
+}
+.glass-pill { padding: clamp(.42rem, .85vw, .65rem) clamp(.7rem, 1.35vw, 1rem); }
+.glass-panel { padding: clamp(.85rem, 1.8vw, 1.25rem); }
+.glass-pill:hover, .ecom-card:hover, .destination-card:hover,
+.city-card:hover, .product-card:hover { transform: translateY(-2px); }
+.top-badge { min-height: 2.35rem; padding: .48rem 1.05rem; border-radius: 999px !important; }
+.top-badge span { font-size: clamp(.65rem, .85vw, .76rem); letter-spacing: .12em; }
+.contact-btn { min-height: var(--ui-control-height); padding: .48rem .8rem; border-radius: 999px !important; }
+.social-btn { width: clamp(2.15rem, 3.3vw, 2.55rem); height: clamp(2.15rem, 3.3vw, 2.55rem); }
+.bottom-nav, .destination-bottom-nav { border-radius: 999px !important; padding: .22rem; }
+.bottom-nav-item, .destination-nav-item { min-height: 2.8rem; padding: .4rem .3rem; gap: .18rem; }
+.bottom-nav-label, .destination-nav-item span { font-size: clamp(.65rem, .85vw, .76rem); }
+
+/* Adaptive card collections */
+.city-place-grid, .destination-grid, .product-grid, .ecom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.5vw, 1rem);
+  min-width: 0;
+}
+.city-place-card, .destination-card, .product-card, .ecom-card {
+  min-width: 0;
+  border-radius: var(--ui-radius-card) !important;
+}
+.city-place-card { overflow: hidden; }
+.destination-card { padding: clamp(.85rem, 1.8vw, 1.25rem); padding-right: clamp(4.2rem, 7vw, 5.8rem); }
+.destination-card-heading { gap: .5rem; margin-bottom: .8rem; }
+.destination-card-heading h2 { font-size: clamp(1rem, 1.6vw, 1.35rem); }
+.destination-card p { font-size: clamp(.78rem, 1.05vw, .92rem); line-height: 1.4; }
+.destination-action { width: clamp(3.25rem, 5vw, 4.15rem); height: clamp(3.25rem, 5vw, 4.15rem); }
+.destination-more { font-size: clamp(.72rem, .9vw, .82rem); }
+.product-card { padding: clamp(.8rem, 1.6vw, 1.15rem); }
+.ecom-card { padding: clamp(.85rem, 1.8vw, 1.25rem); }
+
+/* Editors and dialogs fit the viewport and scroll internally */
+.modal-card, .destination-editor-modal, .city-editor-modal, .shop-editor,
+.lg-sb-modal, .mte-modal {
+  width: min(100% - 1rem, 42rem);
+  max-height: min(88dvh, 48rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: clamp(1.15rem, 2.5vw, 1.7rem) !important;
+}
+.editor-panel { width: min(100%, 29rem); max-height: 100dvh; overflow: auto; overscroll-behavior: contain; }
+.editor-tab, .destination-tab, .city-tab { border-radius: 999px !important; }
+input, textarea, select { max-width: 100%; min-width: 0; }
+
+@media (max-width: 760px) {
+  .bio-app { min-height: 100svh; justify-content: flex-start; padding-top: 1rem; padding-bottom: 1rem; }
+  .profile-stage { gap: 1rem; }
+  .avatar-circle { width: clamp(6rem, 23vw, 8rem); }
+  .profile-details { max-width: 30rem; gap: .7rem; }
+  .profile-name { font-size: clamp(1.45rem, 5vw, 2rem); }
+  .contact-row { gap: .5rem; }
+  .city-app, .destination-app, .ecom-app { padding-top: .85rem; }
+  .city-header, .destination-topbar, .ecom-topbar, .shop-header { gap: .55rem; }
+  .city-hero, .store-hero { padding: clamp(.9rem, 3vw, 1.2rem); border-radius: 1.4rem !important; }
+  .city-search-row { gap: .5rem; }
+  .city-search, .search-glass, .back-glass { border-radius: 999px !important; }
+  .destination-content { padding-top: clamp(1.5rem, 5vh, 3rem); }
+  .destination-content h1 { margin-bottom: 1.5rem; }
+  .shop-shell { width: calc(100% - 1.25rem); padding-top: 1.25rem; }
+  .shop-header h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+  .shop-editor { padding: clamp(.8rem, 2.5vw, 1.1rem); }
+}
+
+@media (max-width: 480px) {
+  .bio-app, .city-app, .destination-app, .ecom-app { padding-left: .7rem; padding-right: .7rem; }
+  .top-badge-wrap { margin-bottom: .65rem; }
+  .top-badge { min-width: 0; }
+  .profile-stage { flex-direction: column; }
+  .profile-details { width: 100%; }
+  .contact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bottom-nav { width: min(100%, 25rem); }
+  .city-place-grid, .destination-grid, .product-grid, .ecom-grid { grid-template-columns: minmax(0, 1fr); }
+  .city-place-card, .destination-card, .product-card, .ecom-card { width: 100%; }
+  .destination-card { min-height: 0; padding: .95rem 4.35rem .95rem .95rem; }
+  .destination-card p { margin-bottom: .4rem; }
+  .destination-more { position: static; display: inline-block; margin-top: .35rem; }
+  .destination-action { right: .55rem; bottom: .55rem; }
+  .city-categories, .category-tabs { gap: .45rem; }
+  .city-categories button, .category-tab { min-width: 0; padding: .55rem .8rem; font-size: .78rem; }
+  .product-card { min-height: 12rem; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-rows: 1fr; }
+  .product-copy { grid-column: 2; grid-row: 1; text-align: left; }
+  .product-art, .product-photo { grid-column: 1; grid-row: 1; height: 8rem; }
+  .add-product { width: 2.55rem; height: 2.55rem; right: .5rem; bottom: .5rem; font-size: 1.3rem; }
+  .cart-float { right: .65rem; bottom: max(.65rem, env(safe-area-inset-bottom)); padding: .6rem .85rem; }
+  .editor-panel { width: 100%; border-radius: 1.2rem !important; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .bio-app, .city-app, .destination-app, .ecom-app, .shop-shell { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .city-place-grid, .destination-grid, .product-grid, .ecom-grid { gap: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-pill:hover, .ecom-card:hover, .destination-card:hover,
+  .city-card:hover, .product-card:hover { transform: none; }
+}
+
+
+/* Security UX: jangan tampilkan kontrol edit sebelum sesi admin selesai diverifikasi. */
+html.lg-admin-pending #openEditorBtn,
+html.lg-admin-pending .quick-edit-btn,
+html.lg-admin-pending .ecom-editor-trigger,
+html.lg-admin-pending #editorDrawer,
+html.lg-admin-pending #openDestinationEditor,
+html.lg-admin-pending .destination-edit-trigger,
+html.lg-admin-pending #destinationEditor,
+html.lg-admin-pending #quickAddPlaceBtn,
+html.lg-admin-pending #openCityEditor,
+html.lg-admin-pending #cityEditorModal,
+html.lg-admin-pending .city-card-quick-actions,
+html.lg-admin-pending #shopEditorToggle,
+html.lg-admin-pending #shopEditor,
+html.lg-admin-pending #lgTextEditFab,
+html.lg-admin-pending #lgTextEditBar,
+html.lg-admin-pending #lgOwnerBadgeWrap { display: none !important; }
+
+/* Pengunjung tidak pernah melihat tombol atau panel pengelolaan. */
+body.lg-visitor-view #openEditorBtn,
+body.lg-visitor-view .quick-edit-btn,
+body.lg-visitor-view .ecom-editor-trigger,
+body.lg-visitor-view #editorDrawer,
+body.lg-visitor-view #openDestinationEditor,
+body.lg-visitor-view .destination-edit-trigger,
+body.lg-visitor-view #destinationEditor,
+body.lg-visitor-view #quickAddPlaceBtn,
+body.lg-visitor-view #openCityEditor,
+body.lg-visitor-view #cityEditorModal,
+body.lg-visitor-view .city-card-quick-actions,
+body.lg-visitor-view #shopEditorToggle,
+body.lg-visitor-view #shopEditor,
+body.lg-visitor-view #lgTextEditFab,
+body.lg-visitor-view #lgTextEditBar,
+body.lg-visitor-view #lgOwnerBadgeWrap { display: none !important; }
+
+/* Logo sosial media berada tepat di tengah lingkaran tanpa gepeng atau terpotong. */
+.social-row .social-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  line-height: 1;
+}
+.social-row .social-btn svg {
+  display: block;
+  width: 60% !important;
+  height: 60% !important;
+  max-width: 1.55rem;
+  max-height: 1.55rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  overflow: visible;
+}
+
+/* Social media: tampilkan ikon saja, tanpa lingkaran atau bingkai. */
+.social-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(.8rem, 2vw, 1.25rem) !important;
+}
+.social-row .social-btn,
+.social-row a.social-btn,
+.social-row button.social-btn {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+  transition: transform .2s ease, opacity .2s ease, filter .2s ease !important;
+}
+.social-row .social-btn:hover,
+.social-row .social-btn:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: translateY(-2px) scale(1.08);
+  filter: brightness(1.12);
+}
+.social-row .social-btn svg {
+  display: block !important;
+  width: clamp(1.25rem, 2.4vw, 1.65rem) !important;
+  height: clamp(1.25rem, 2.4vw, 1.65rem) !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  object-fit: contain !important;
+  overflow: visible !important;
+}
+
+/* =========================================================
+   EDIT CONTROLS — tidy, aligned and responsive
+   ========================================================= */
+.top-controls {
+  position: fixed !important;
+  top: max(12px, env(safe-area-inset-top)) !important;
+  right: max(12px, env(safe-area-inset-right)) !important;
+  bottom: auto !important;
+  z-index: 80 !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  max-width: calc(100vw - 24px);
+}
+.top-controls.ecom-editor-trigger {
+  top: max(12px, env(safe-area-inset-top)) !important;
+  right: max(12px, env(safe-area-inset-right)) !important;
+  bottom: auto !important;
+}
+.quick-edit-btn,
+.destination-edit-trigger,
+.shop-edit-toggle,
+.city-manage-pill,
+.city-add-inline-btn {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-size: .84rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.quick-edit-btn { box-shadow: 0 8px 22px rgba(8,15,35,.18), inset 0 1px 0 rgba(255,255,255,.55) !important; }
+.destination-toolbar,
+.shop-header-actions,
+.city-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  min-width: 0;
+}
+.destination-toolbar > p { flex: 1 1 220px; min-width: 0; margin: 0; }
+.destination-toolbar > .destination-edit-trigger { flex: 0 0 auto; margin-left: auto; }
+.shop-header-actions { justify-content: flex-end; }
+.city-section-heading > div { flex: 1 1 180px; min-width: 0; }
+.city-section-heading > button { flex: 0 0 auto; }
+.editor-footer,
+.destination-form-actions,
+.form-actions,
+.admin-product-actions,
+.destination-manage-actions,
+.city-manage-actions,
+.item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.editor-footer > button,
+.destination-form-actions > button,
+.form-actions > button,
+.admin-product-actions > button,
+.destination-manage-actions > button,
+.city-manage-actions > button,
+.item-actions > button {
+  min-height: 38px;
+  min-width: 82px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .top-controls, .top-controls.ecom-editor-trigger {
+    top: max(10px, env(safe-area-inset-top)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+  }
+  .quick-edit-btn,
+  .destination-edit-trigger,
+  .shop-edit-toggle,
+  .city-manage-pill,
+  .city-add-inline-btn {
+    min-height: 39px;
+    padding: 9px 13px !important;
+    font-size: .78rem !important;
+  }
+  .destination-toolbar { align-items: center; flex-direction: row; }
+  .destination-toolbar > p { flex-basis: 100%; }
+  .destination-toolbar > .destination-edit-trigger { margin-left: 0; }
+  .shop-header-actions { justify-content: flex-start; flex-wrap: wrap; }
+  .city-section-heading { align-items: center; }
+  .editor-footer,
+  .destination-form-actions,
+  .form-actions,
+  .admin-product-actions,
+  .destination-manage-actions,
+  .city-manage-actions,
+  .item-actions { justify-content: stretch; }
+  .editor-footer > button,
+  .destination-form-actions > button,
+  .form-actions > button,
+  .admin-product-actions > button,
+  .destination-manage-actions > button,
+  .city-manage-actions > button,
+  .item-actions > button { flex: 1 1 auto; }
+}
+
+/* Profile layout: stack avatar above profile details on desktop and mobile */
+@media (min-width: 820px) {
+  .profile-stage {
+    flex-direction: column !important;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1.25rem, 3vh, 2rem);
+  }
+  .profile-details {
+    width: min(100%, 34rem);
+    min-width: 0;
+    max-width: 34rem;
+    align-items: center;
+    text-align: center;
+  }
+  .social-row { justify-content: center; }
+}
+@media (max-width: 819px) {
+  .profile-stage {
+    flex-direction: column !important;
+    align-items: center;
+    gap: clamp(1rem, 3vh, 1.5rem);
+  }
+  .profile-details {
+    width: min(100%, 34rem);
+    min-width: 0;
+    align-items: center;
+    text-align: center;
+  }
+  .social-row { justify-content: center; }
+}
+
+/* Profile content anchored toward the bottom on desktop and mobile */
+.bio-app {
+  justify-content: flex-start !important;
+}
+.profile-stage {
+  margin-top: auto !important;
+  padding-top: clamp(1rem, 3vh, 2rem);
+  padding-bottom: clamp(.75rem, 2vh, 1.25rem);
+}
+.bottom-nav-wrap {
+  margin-top: 0 !important;
+}
+
+/* Profile: align the avatar and description to the left on every screen */
+.profile-stage {
+  align-items: flex-start !important;
+}
+.profile-stage > .avatar-ring {
+  align-self: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+.profile-stage .profile-details {
+  width: 100% !important;
+  max-width: 34rem !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+.profile-stage .identity-block,
+.profile-stage .profile-name,
+.profile-stage .profile-handle,
+.profile-stage .profile-bio {
+  text-align: left !important;
+  align-self: flex-start !important;
+}
+.profile-stage .social-row {
+  justify-content: flex-start !important;
+  align-self: flex-start !important;
+}
+
+/* Compact profile header: avatar on the left, identity and contacts beside it */
+.profile-stage {
+  width: min(100%, 48rem) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: clamp(.8rem, 2.2vw, 1.35rem) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+.profile-stage > .avatar-ring {
+  flex: 0 0 auto !important;
+  width: clamp(5.25rem, 10vw, 7rem) !important;
+  height: clamp(5.25rem, 10vw, 7rem) !important;
+  margin: 0 !important;
+}
+.profile-stage > .avatar-ring .avatar-circle,
+.profile-stage > .avatar-ring img {
+  width: 100% !important;
+  height: 100% !important;
+}
+.profile-stage .profile-details {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: .45rem !important;
+}
+.profile-stage .profile-name {
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem) !important;
+  line-height: 1.18 !important;
+  margin: 0 !important;
+}
+.profile-stage .profile-handle {
+  font-size: .78rem !important;
+  margin: .12rem 0 0 !important;
+}
+.profile-stage .contact-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: .4rem !important;
+}
+.profile-stage .contact-btn {
+  min-height: 30px !important;
+  padding: 6px 10px !important;
+  font-size: .72rem !important;
+}
+.profile-stage .social-row { justify-content: flex-start !important; }
+.profile-stage .profile-bio {
+  font-size: .78rem !important;
+  line-height: 1.45 !important;
+  margin: .1rem 0 0 !important;
+  text-align: left !important;
+}
+@media (max-width: 819px) {
+  .profile-stage {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: .7rem !important;
+  }
+  .profile-stage > .avatar-ring {
+    width: clamp(4.25rem, 19vw, 5.5rem) !important;
+    height: clamp(4.25rem, 19vw, 5.5rem) !important;
+  }
+  .profile-stage .profile-details { gap: .35rem !important; }
+  .profile-stage .profile-name { font-size: clamp(.95rem, 4.2vw, 1.15rem) !important; }
+  .profile-stage .profile-handle { font-size: .7rem !important; }
+  .profile-stage .contact-btn { min-height: 27px !important; padding: 5px 8px !important; font-size: .66rem !important; }
+  .profile-stage .profile-bio { font-size: .7rem !important; }
+}
+
+/* Social links and bio sit beneath the avatar/identity row, aligned to the avatar's left edge */
+.profile-stage {
+  display: grid !important;
+  grid-template-columns: clamp(5.25rem, 10vw, 7rem) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-items: center !important;
+  justify-content: start !important;
+  column-gap: clamp(.8rem, 2.2vw, 1.35rem) !important;
+  row-gap: .65rem !important;
+  width: min(100%, 48rem) !important;
+}
+.profile-stage > .avatar-ring {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+}
+.profile-stage > .profile-details {
+  display: flex !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+.profile-stage > .social-row {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  justify-content: flex-start !important;
+  align-self: start !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+.profile-stage > .profile-bio {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  text-align: left !important;
+  justify-self: start !important;
+}
+@media (max-width: 819px) {
+  .profile-stage {
+    grid-template-columns: clamp(4.25rem, 19vw, 5.5rem) minmax(0, 1fr) !important;
+    column-gap: .7rem !important;
+    row-gap: .55rem !important;
+  }
+}
+
+/* Balanced horizontal breathing room and consistent alignment on desktop/mobile */
+.bio-app {
+  box-sizing: border-box !important;
+  padding-left: clamp(1.1rem, 5vw, 3rem) !important;
+  padding-right: clamp(1.1rem, 5vw, 3rem) !important;
+}
+.bio-app > * {
+  box-sizing: border-box;
+}
+.profile-stage {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 48rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (max-width: 819px) {
+  .bio-app {
+    padding-left: clamp(1.15rem, 5.5vw, 1.75rem) !important;
+    padding-right: clamp(1.15rem, 5.5vw, 1.75rem) !important;
+  }
+  .profile-stage {
+    width: 100% !important;
+    column-gap: clamp(.7rem, 3vw, 1rem) !important;
+    row-gap: .65rem !important;
+  }
+  .profile-stage > .profile-details,
+  .profile-stage > .social-row,
+  .profile-stage > .profile-bio {
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+  }
+}

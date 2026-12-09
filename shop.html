@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>document.documentElement.classList.add("lg-admin-pending");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#526eae" />
+  <title>Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shop.css" />
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="shared-background.css" />
+</head>
+<body data-page="shop">
+  <div class="bg-stage" id="bgStage" aria-hidden="true"><img id="bgImage" class="bg-media bg-image" alt=""><video id="bgVideo" class="bg-media bg-video" autoplay muted loop playsinline></video><div id="bgOverlay" class="bg-overlay"></div></div>
+  <div class="shop-background" aria-hidden="true"></div>
+  <main class="shop-shell">
+    <header class="shop-header">
+      <div class="shop-heading-wrap">
+        <a class="back-glass" href="ecommerce.html" aria-label="Kembali ke daftar e-commerce">‹</a>
+        <div>
+          <h1 id="shopTitle">Shop</h1>
+          <p id="shopSubtitle">Targeted Formulas</p>
+        </div>
+      </div>
+      <div class="shop-header-actions">
+        <button class="search-glass" id="searchToggle" aria-label="Cari produk" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <button class="shop-edit-toggle" id="shopEditorToggle" type="button" aria-expanded="false">✎ <span>Edit Shop</span></button>
+      </div>
+    </header>
+
+    <div class="search-row" id="searchRow" hidden>
+      <input id="productSearch" type="search" placeholder="Cari produk..." aria-label="Cari produk" />
+    </div>
+
+    <nav class="category-tabs" id="categoryTabs" aria-label="Kategori produk"></nav>
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+    <div class="empty-state" id="emptyState" hidden>Produk belum tersedia pada kategori ini.</div>
+
+    <aside class="shop-editor" id="shopEditor" hidden>
+      <div class="shop-editor-heading">
+        <div><p class="editor-eyebrow">PENGELOLAAN TOKO</p><h2>Kelola Produk</h2><p>Perubahan tersimpan di browser/perangkat ini.</p></div>
+        <button type="button" class="editor-close" id="closeShopEditor" aria-label="Tutup editor">✕</button>
+      </div>
+      <section class="category-manager" aria-labelledby="categoryManagerTitle">
+        <div class="admin-list-heading"><h3 id="categoryManagerTitle">Kelola Kategori</h3><span>Kategori dikelola terpisah dari produk</span></div>
+        <form id="categoryForm" class="category-form">
+          <input id="categoryName" required maxlength="40" placeholder="Nama kategori baru, misalnya Elektronik" aria-label="Nama kategori baru">
+          <button class="save-product-btn" type="submit">Tambah Kategori</button>
+        </form>
+        <div id="categoryAdminList" class="category-admin-list"></div>
+      </section>
+      <form id="productForm" class="product-form">
+        <h3 id="productFormTitle">Tambah Produk</h3>
+        <div class="form-grid">
+          <label>Nama produk<input name="name" required placeholder="Contoh: Earbuds Pro"></label>
+          <label>Kategori<select name="category" id="productCategory" required><option value="">Pilih kategori</option></select></label>
+          <label>Deskripsi singkat<input name="kicker" placeholder="Contoh: Audio wireless"></label>
+          <label class="form-wide">Link produk (URL tujuan)<input name="url" type="url" required placeholder="https://shopee.co.id/... "></label>
+          <label class="form-wide">URL gambar produk (opsional)<input name="image" type="url" placeholder="https://.../gambar-produk.jpg"></label>
+          <label class="form-wide">Atau unggah foto dari perangkat<input name="imageFile" id="productImageFile" type="file" accept="image/*"><small>Foto akan diperkecil otomatis agar lebih ringan.</small></label>
+          <div class="image-preview-wrap form-wide" id="imagePreviewWrap" hidden><img id="imagePreview" alt="Pratinjau foto produk"><button type="button" id="removeProductImage" class="mini-btn danger">Hapus foto</button></div>
+        </div>
+        <details class="color-options"><summary>Warna botol/kartu jika tidak memakai gambar</summary>
+          <div class="form-grid color-grid">
+            <label>Warna utama<input name="color" type="color" value="#8da8d8"></label>
+            <label>Warna terang<input name="light" type="color" value="#e2eaff"></label>
+            <label>Warna gelap<input name="dark" type="color" value="#40557c"></label>
+          </div>
+        </details>
+        <div class="form-actions"><button class="save-product-btn" id="saveProductBtn" type="submit">Tambah Produk</button><button class="cancel-product-btn" id="cancelEditBtn" type="button">Batal</button></div>
+      </form>
+      <div class="admin-list-heading"><h3>Daftar Produk</h3><span>Kelola produk yang tampil di halaman ini</span></div>
+      <div id="productAdminList" class="admin-product-list"></div>
+    </aside>
+  </main>
+  <script src="shop.js"></script>
+<script src="text-editor.js"></script>
+<script src="supabase-config.example.js"></script>
+<script src="supabase-admin.js"></script>
+<script src="shared-background.js"></script>
+</body>
+</html>
